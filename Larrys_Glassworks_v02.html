@@ -34,10 +34,25 @@ dialog{width:min(690px,92vw);max-height:86vh;overflow:auto;border:1px solid var(
 #demo canvas{position:static;width:100%;height:clamp(170px,32vh,290px);border:1px solid var(--line);border-radius:6px;background:radial-gradient(ellipse at 48% 54%,#5b4238,#181213);cursor:auto}
 #demo p{min-height:3em;color:var(--muted)}
 .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+input[type=range]{appearance:none;height:18px;border:1px solid #a68163;background:#3d2b24;border-radius:0;vertical-align:middle}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:16px;border:1px solid #754821;background:var(--brass);border-radius:0}
+input[type=range]::-moz-range-thumb{width:13px;height:14px;border:1px solid #754821;background:var(--brass);border-radius:0}
+#marbleStudio{width:min(1080px,96vw);max-height:94dvh}
+#marbleStudio [hidden]{display:none!important}
+#marbleStudio canvas{position:static;height:auto;width:100%;border:1px solid #896b51;border-radius:4px}
+#marbleBench{background:radial-gradient(ellipse at 48% 55%,#5c463c,#160e0e 76%);cursor:default}
+.marble-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.66fr);gap:18px;align-items:start}
+.marble-tools{display:grid;gap:11px;padding:13px;border:1px solid var(--line);background:#271c18}
+.marble-tools>label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.marble-tabs,.marble-course-bar{margin:10px 0}.marble-course-bar{align-items:center}
+#marbleTilt button{min-width:37px}#marbleTray{flex-wrap:nowrap;overflow:auto;padding:4px 1px;margin-top:9px}
+#marbleTray button{flex:0 0 auto}#marbleTray img{width:34px;height:34px;display:block}
+#marbleHint,#marbleStatus{font-size:13px;color:var(--muted);margin:8px 0}
+@media(max-width:600px){.marble-columns{grid-template-columns:1fr}#marbleBench{max-height:34vh;object-fit:contain}}
 </style>
 </head>
 <body>
-<header><h1>Larry’s Glassworks</h1><div class="header-actions"><button id="openDemo">Demo</button><button id="openGallery">Glass Gallery</button></div></header>
+<header><h1>Larry’s Glassworks</h1><div class="header-actions"><button id="openMarbles" class="primary">Marble Workshop</button><button id="openDemo">Demo</button><button id="openGallery">Glass Gallery</button></div></header>
 <main>
 <div class="stage" id="stage">
 <canvas id="bench" aria-label="Rotating glass workbench. Drag the glass to apply dye or sculpt with tongs."></canvas>
@@ -46,6 +61,7 @@ dialog{width:min(690px,92vw);max-height:86vh;overflow:auto;border:1px solid var(
 </div>
 <aside aria-label="Glass tools">
 <section class="group"><h2>Shape</h2><div class="shapes" id="shapes"></div>
+<div class="row" id="holderControls" hidden><label>Cut <select id="holderPattern"><option value="clear">Clear</option><option value="stars">Stars</option><option value="diamond">Diamonds</option></select></label><button id="previewTeaLight" aria-pressed="false">Preview tea light</button></div>
 <label>Blow <input id="blow" type="range" min="60" max="145" value="100"></label>
 <label>Stretch <input id="stretch" type="range" min="60" max="135" value="100"></label>
 <label>Rim width <input id="rim" type="range" min="55" max="145" value="100"></label>
@@ -86,11 +102,13 @@ const shapes = {
   Bottle: [.29,.28,.27,.32,.66,.90,.92,.90,.80],
   Goblet: [.82,.82,.79,.65,.34,.16,.17,.29,.57],
   Orb: [.05,.62,.94,1,1,.92,.68,.39,.06],
-  Tumbler: [.81,.79,.77,.75,.73,.71,.69,.66,.62]
+  Tumbler: [.81,.79,.77,.75,.73,.71,.69,.66,.62],
+  "Tea-light holder": [.88,.89,.91,.93,.94,.92,.87,.80,.72]
 };
 const palette=['#fe6852','#ffa635','#f6d84b','#63d99a','#35c8de','#5978fa','#ad6bf4','#ff77c4'];
 const tau=Math.PI*2;
 let piece={shape:'Vase',blow:100,stretch:100,rim:100,marks:[]};
+let previewTeaLight=false;
 let undo=[], angle=0, turning=true, cooled=false, colour=palette[4], active=false, lastPoint, lastTime=0;
 let sculpting=false, grab=null, pointerId=null;
 let lastBounds, sceneImage=new Image(), sceneReady=false;
@@ -128,7 +146,13 @@ custom.type='color';
 custom.setAttribute('aria-label','Custom dye colour');
 custom.oninput=()=>{colour=custom.value;sculpting=false;sync();};
 $('palette').append(custom);
+$('holderPattern').onchange=event=>{remember();piece.holderPattern=event.target.value;sync();};
+$('previewTeaLight').onclick=()=>{previewTeaLight=!previewTeaLight;sync();};
 function sync() {
+  $('holderControls').hidden=piece.shape!=='Tea-light holder';
+  $('holderControls').style.display=$('holderControls').hidden?'none':'';
+  $('holderPattern').value=piece.holderPattern??'clear';
+  $('previewTeaLight').setAttribute('aria-pressed',String(previewTeaLight));
   [...$('shapes').children].forEach(button=>button.setAttribute('aria-pressed',button.textContent===piece.shape));
   [...$('palette').querySelectorAll('button')].forEach((button,i)=>button.setAttribute('aria-pressed',colour===palette[i]));
   custom.value=colour;
@@ -169,7 +193,7 @@ function radius(v) {
 }
 function bounds(w,h) {
   const scale=Math.min(w,h);
-  const heights={Vase:1,Bowl:.55,Bottle:1.13,Goblet:1.02,Orb:.91,Tumbler:.83};
+  const heights={Vase:1,Bowl:.55,Bottle:1.13,Goblet:1.02,Orb:.91,Tumbler:.83,"Tea-light holder":.48};
   const height=Math.min(h*.72,scale*.57*heights[piece.shape]*piece.stretch/100);
   return {cx:w*.5,top:h*.52-height/2,height,rx:scale*.28*piece.blow/100};
 }
@@ -219,6 +243,13 @@ function drawGlass(c,w,h,exporting=false) {
     steel.addColorStop(0,'#29262a');steel.addColorStop(.35,'#a7a7ae');steel.addColorStop(.58,'#56515a');steel.addColorStop(1,'#1d191b');
     const [baseX,baseY]=surfacePoint(b,0,1);
     c.fillStyle=steel;c.fillRect(baseX-6,baseY-2,12,h-baseY+2);
+  }
+  const holder=piece.shape==='Tea-light holder';
+  const lit=holder&&previewTeaLight&&!exporting;
+  if(lit){
+    const aura=c.createRadialGradient(cx,top+height*.36,0,cx,top+height*.36,rx*1.9);
+    aura.addColorStop(0,'#ffc16b93');aura.addColorStop(1,'transparent');
+    c.fillStyle=aura;c.fillRect(cx-rx*2,top-rx*2,rx*4,rx*4);
   }
   const silhouette=outline(b);
   c.save();c.clip(silhouette);
@@ -274,13 +305,32 @@ function drawGlass(c,w,h,exporting=false) {
   }
   c.restore();
   c.lineWidth=Math.max(1.2,w*.0019);c.strokeStyle='#e9f9ff9a';c.stroke(silhouette);
+  if(holder){
+    const pattern=piece.holderPattern??'clear';
+    if(pattern!=='clear')for(const offset of [-.55,-.18,.18,.55]){
+      const [x,y]=surfacePoint(b,offset,.57),r=Math.min(rx*.13,height*.23);
+      c.fillStyle=lit?'#fff1b8':'#dffbff6b';c.shadowColor='#ffd695';c.shadowBlur=lit?r*.8:0;
+      c.beginPath();
+      const points=pattern==='stars'?10:4;
+      for(let i=0;i<points;i++){
+        const a=i*tau/points-Math.PI/2,d=pattern==='stars'&&i%2?r*.42:r;
+        c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d);
+      }
+      c.closePath();c.fill();c.shadowBlur=0;
+    }
+  }
   if(piece.shape!=='Orb'){
     const [lx,ly]=surfacePoint(b,-1,0),[rx2,ry]=surfacePoint(b,1,0);
     const mx=(lx+rx2)/2,my=(ly+ry)/2,r=Math.max(1,Math.hypot(rx2-lx,ry-ly)/2),tilt=Math.atan2(ry-ly,rx2-lx);
     c.beginPath();c.ellipse(mx,my,r,Math.max(2,r*.14),tilt,0,tau);
     c.fillStyle='#16303f69';c.fill();
     c.lineWidth=Math.max(1.5,rx*.017);c.strokeStyle='#e9faffc7';c.stroke();
-    c.beginPath();c.ellipse(mx,my,r*.91,Math.max(1,r*.10),tilt,0,tau);c.strokeStyle='#d5f6fe53';c.stroke();
+    c.beginPath();c.ellipse(mx,my,r*.91,Math.max(1,r*.10),tilt,0,tau);    c.strokeStyle='#d5f6fe53';c.stroke();
+    if(lit){
+      c.beginPath();c.ellipse(mx,my,r*.48,Math.max(2,r*.09),tilt,0,tau);c.fillStyle='#ffefcd';c.fill();
+      c.beginPath();c.ellipse(mx,my-r*.13,Math.max(2,r*.045),Math.max(4,r*.19),.17,0,tau);
+      c.fillStyle='#fffac7';c.shadowColor='#ff9d40';c.shadowBlur=r*.23;c.fill();c.shadowBlur=0;
+    }
   }
   c.restore();
 }
@@ -358,7 +408,7 @@ $('centerDye').onclick=()=>{
   sculpting=false;sync();
   if(lastBounds){remember();if(!apply(...surfacePoint(lastBounds,0,.38))){undo.pop();sync();}}
 };
-function renderPiece(size) {
+function renderPiece(size,tight=false) {
   const out=document.createElement('canvas');out.width=size;out.height=size;
   const pen=out.getContext('2d'), b=bounds(size,size);
   if(piece.pulls?.length){
@@ -373,6 +423,19 @@ function renderPiece(size) {
     pen.translate(-size/2,-size/2);
   }
   drawGlass(pen,size,size,true);
+  if(tight){
+    const {data}=pen.getImageData(0,0,size,size);
+    let left=size,top=size,right=-1,bottom=-1;
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(data[(y*size+x)*4+3]>6){
+      left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+    if(right>=left){
+      const crop=document.createElement('canvas');
+      crop.width=right-left+1;crop.height=bottom-top+1;
+      crop.getContext('2d').drawImage(out,left,top,crop.width,crop.height,0,0,crop.width,crop.height);
+      return crop.toDataURL('image/png');
+    }
+  }
   return out.toDataURL('image/png');
 }
 function title() {
@@ -395,7 +458,9 @@ $('saveForm').onsubmit=event=>{
 };
 $('download').onclick=()=>{
   const name=title();if(!name)return;
-  const link=document.createElement('a');link.href=renderPiece(1200);link.download=name.replace(/[<>:"/\\|?*]/g,'_')+'.png';link.click();
+  const holder=piece.shape==='Tea-light holder';
+  const prefix=holder?'Tea_Light_Holder_'+(piece.holderPattern??'clear')+'__':'';
+  const link=document.createElement('a');link.href=renderPiece(1200,holder);link.download=prefix+name.replace(/[<>:"/\\|?*]/g,'_')+'.png';link.click();
 };
 $('openGallery').onclick=()=>{
   const grid=$('galleryGrid');grid.replaceChildren();
@@ -466,5 +531,331 @@ $('demo').addEventListener('close',()=>{
 sync();
 try{if(!localStorage.getItem(demoKey))$('openDemo').onclick();}catch{$('openDemo').onclick();}
 requestAnimationFrame(animate);
+</script>
+<dialog id="marbleStudio">
+ <div class="gallery-head"><h2>Marble Workshop</h2><form method="dialog"><button>Close</button></form></div>
+ <nav class="row marble-tabs" aria-label="Marble workshop views"><button data-marble-view="glass">Make marbles</button><button data-marble-view="side">Wooden run</button><button data-marble-view="flat">Tilt maze</button></nav>
+ <section id="marbleGlass" class="marble-columns">
+  <canvas id="marbleBench" width="420" height="380" aria-label="Preview of your spinning glass marble"></canvas>
+  <div class="marble-tools">
+   <label>Glass dye <input id="marbleDye" type="color" value="#287b92"></label>
+   <div id="marbleInks" class="row"></div>
+   <div class="row"><button id="marbleAddInk">Add colour</button><button id="marbleRemoveInk">Remove colour</button></div>
+   <label>Pattern <select id="marblePattern"><option value="eye">Cat’s eye</option><option value="swirl">Swirl</option><option value="bands">Bands</option><option value="plain">Plain glass</option></select></label>
+   <label>Twist <input id="marbleTwist" type="range" min="0" max="100" value="35"></label>
+   <label>Blur <input id="marbleBlur" type="range" min="0" max="16" value="2"></label>
+   <label>Spin <input id="marbleSpin" type="range" min="-100" max="100" value="30"></label>
+   <div class="row"><button class="primary" id="marbleSave">Save marble</button><button id="marbleDownload">Download PNG</button></div>
+  </div>
+ </section>
+ <section id="marbleCourse" hidden>
+  <div class="row marble-course-bar">
+   <label>Preset <select id="marblePresets"></select></label><button id="marbleLoadPreset">Load preset</button>
+   <label>Tool <select id="marbleTool"></select></label><button id="marblePlan">Draw from above</button>
+   <button id="marbleUndo">Undo piece</button><button id="marbleClear">Clear course</button>
+  </div>
+  <canvas id="marbleBoard" width="960" height="480" tabindex="0" aria-label="Marble course. Draw with a pointer. Use arrow keys to tilt the maze."></canvas>
+  <div class="row marble-course-bar">
+   <button class="primary" id="marbleDrop">Drop marble</button><button id="marbleReset">Clear marbles</button>
+   <div id="marbleTilt" class="row" aria-label="Board tilt">
+    <button data-tilt="-1,0" aria-label="Tilt left">←</button><button data-tilt="0,-1" aria-label="Tilt up">↑</button><button data-tilt="0,1" aria-label="Tilt down">↓</button><button data-tilt="1,0" aria-label="Tilt right">→</button><button data-tilt="0,0">Level</button>
+   </div>
+  </div>
+  <p id="marbleHint"></p>
+ </section>
+ <div id="marbleTray" class="row" aria-label="Saved marbles"></div>
+ <p id="marbleStatus" role="status"></p>
+</dialog>
+<script>
+(()=>{
+const by=id=>document.getElementById(id);
+const studio=by('marbleStudio'), bench=by('marbleBench'), board=by('marbleBoard');
+const glass=bench.getContext('2d'), ctx=board.getContext('2d'), W=board.width,H=board.height;
+const starter={dye:'#287b92',inks:['#ffd362','#ff627f','#b0ecff'],pattern:'eye',twist:35,blur:2};
+const key='larry-glassworks-marbles-v1';
+const copy=value=>structuredClone(value);
+let draft=copy(starter), marbles=[], selected=-1, view='glass', plan=false, angle=0, balls=[], drawing=null;
+let tilt=[0,0], reached=0;
+const presets={
+ side:{'Switchback':[[90,88,415,145],[475,200,180,248],[160,301,595,365],[650,410,890,445]],'Double Drop':[[65,85,415,145],[478,215,185,272],[151,333,805,435]]},
+ flat:{'Garden Maze':[[180,8,180,345],[330,130,330,472],[490,8,490,345],[650,130,650,472],[800,8,800,345]],'Spiral':[[185,60,820,60],[820,60,820,410],[820,410,185,410],[185,410,185,145],[185,145,710,145],[710,145,710,330],[710,330,305,330],[305,330,305,220],[305,220,598,220]]}
+};
+const geometry=segments=>segments.map(([x,y,a,b])=>({points:[[x,y],[a,b]],type:'rail'}));
+const initial=()=>({side:{pieces:geometry(presets.side.Switchback),start:[105,42],goal:[880,419]},flat:{pieces:geometry(presets.flat['Garden Maze']),start:[72,65],goal:[899,55]}});
+let courses=initial();
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(Array.isArray(saved?.marbles))marbles=saved.marbles;
+ if(saved?.courses?.side&&saved?.courses?.flat)courses=saved.courses;
+}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({marbles,courses}));}
+ catch{status('Browser storage is unavailable. Your changes are available while this page stays open.');}
+}
+const status=message=>{by('marbleStatus').textContent=message;};
+const course=()=>courses[view];
+const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function sphere(c,x,y,r,design,phase){
+ c.save();c.translate(x,y);c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.clip();
+ const body=c.createRadialGradient(-r*.38,-r*.46,0,0,r*.08,r*1.05);
+ body.addColorStop(0,'#d7fbff');body.addColorStop(.38,design.dye);body.addColorStop(1,'#121323');
+ c.fillStyle=body;c.fillRect(-r,-r,r*2,r*2);
+ c.save();c.filter=design.blur?'blur('+design.blur*r/125+'px)':'none';
+ if(design.pattern!=='plain'){
+  design.inks.forEach((ink,i)=>{
+   const t=phase+i*6.283/design.inks.length, bend=Math.sin(t)*r*.67;
+   const twist=design.twist/100*r;
+   c.save();c.rotate((design.pattern==='swirl'?t*.8:t*.15)+i*.2);
+   c.beginPath();c.moveTo(-.8*r,0);
+   if(design.pattern==='eye'){
+    c.bezierCurveTo(-r*.2,bend-twist,r*.22,bend+twist,.8*r,0);
+    c.bezierCurveTo(r*.25,bend+twist+r*.18,-r*.25,bend-twist+r*.23,-.8*r,0);
+    c.fillStyle=ink;c.globalAlpha=.78;c.fill();
+   }else{
+    c.bezierCurveTo(-r*.65,bend-twist,r*.5,bend+twist,r,Math.sin(t)*r*.48);
+    c.strokeStyle=ink;c.lineWidth=r*(design.pattern==='bands'?.24:.16);c.lineCap='round';c.globalAlpha=.8;c.stroke();
+   }
+   c.restore();
+  });
+ }
+ c.restore();
+ const sheen=c.createRadialGradient(-r*.36,-r*.52,0,-r*.36,-r*.52,r*.48);
+ sheen.addColorStop(0,'#ffffffeb');sheen.addColorStop(.3,'#ffffff70');sheen.addColorStop(1,'#ffffff00');
+ c.fillStyle=sheen;c.fillRect(-r,-r,2*r,2*r);
+ c.lineWidth=r*.036;c.strokeStyle='#ffffff76';c.beginPath();c.arc(0,0,r*.98,0,Math.PI*2);c.stroke();
+ c.restore();
+}
+function renderInks(){
+ by('marbleInks').replaceChildren(...draft.inks.map((shade,i)=>{
+  const label=document.createElement('label'), input=document.createElement('input');
+  label.append('Stripe '+(i+1)+' ',input);
+  input.type='color';input.value=shade;input.oninput=()=>{draft.inks[i]=input.value;};return label;
+ }));
+ by('marbleAddInk').disabled=draft.inks.length>=6;
+ by('marbleRemoveInk').disabled=draft.inks.length<=1;
+}
+function syncDraft(){
+ for(const [id,field] of [['Dye','dye'],['Pattern','pattern'],['Twist','twist'],['Blur','blur']])by('marble'+id).value=draft[field];
+ renderInks();
+}
+function controls(){
+ for(const [id,field] of [['Dye','dye'],['Pattern','pattern'],['Twist','twist'],['Blur','blur']]){
+  const input=by('marble'+id);input.oninput=()=>{draft[field]=input.type==='range'?Number(input.value):input.value;};
+ }
+ by('marbleAddInk').onclick=()=>{draft.inks.push('#f8a65d');renderInks();};
+ by('marbleRemoveInk').onclick=()=>{draft.inks.pop();renderInks();};
+}
+function marbleImage(design,phase=angle){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=192;
+ sphere(canvas.getContext('2d'),96,96,91,design,phase);return canvas;
+}
+function tray(){
+ by('marbleTray').replaceChildren(...marbles.map((design,i)=>{
+  const button=document.createElement('button'), image=new Image();
+  button.title='Marble '+(i+1);button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(selected===i));
+  image.alt='';image.src=marbleImage(design,0).toDataURL();button.append(image);
+  button.onclick=()=>{selected=i;draft=copy(design);syncDraft();tray();status(button.title+' selected.');};
+  return button;
+ }));
+}
+by('marbleSave').onclick=()=>{marbles.push(copy(draft));selected=marbles.length-1;status('Marble '+marbles.length+' saved to the tray.');tray();save();};
+by('marbleDownload').onclick=()=>{
+ const link=document.createElement('a');link.href=marbleImage(draft).toDataURL();link.download='Glassworks_Marble.png';link.click();
+};
+const tools={
+ side:[['draw','Draw ramp'],['ramp','Straight ramp'],['curve','Curved chute'],['bumper','Peg'],['start','Move drop point'],['goal','Move finish']],
+ flat:[['draw','Draw wall'],['ramp','Straight wall'],['curve','Curved wall'],['bumper','Peg'],['start','Move start'],['goal','Move finish']]
+};
+function stopRun(){balls=[];reached=0;tilt=[0,0];}
+function mode(next){
+ view=next;drawing=null;plan=false;stopRun();status('');
+ by('marbleGlass').hidden=next!=='glass';by('marbleCourse').hidden=next==='glass';
+ for(const tab of studio.querySelectorAll('[data-marble-view]'))tab.setAttribute('aria-pressed',String(tab.dataset.marbleView===view));
+ if(view==='glass')return;
+ by('marbleTool').replaceChildren(...tools[view].map(([value,label])=>new Option(label,value)));
+ by('marblePresets').replaceChildren(...Object.keys(presets[view]).map(name=>new Option(name)));
+ by('marbleTilt').hidden=view!=='flat';by('marblePlan').hidden=view!=='side';planControls();
+}
+function planControls(){
+ by('marblePlan').textContent=plan?'Show side view':'Draw from above';
+ by('marbleDrop').disabled=plan;
+ by('marbleHint').textContent=view==='flat'?'Draw walls, then drop a marble and use the arrows to tip the board. Get it into the brass ring.':plan?'Draw a path from its high end towards its low end. Moving down the plan sets the drop. Choose Show side view to test it.':'Draw or place wooden ramps. Drop a marble and let gravity carry it towards the brass ring.';
+}
+for(const tab of studio.querySelectorAll('[data-marble-view]'))tab.onclick=()=>mode(tab.dataset.marbleView);
+by('marblePlan').onclick=()=>{plan=!plan;stopRun();planControls();};
+by('marbleLoadPreset').onclick=()=>{
+ const name=by('marblePresets').value;
+ courses[view]={...initial()[view],pieces:geometry(presets[view][name])};
+ if(name==='Double Drop')course().goal=[770,411];
+ if(name==='Spiral')course().goal=[580,258];
+ stopRun();save();
+};
+by('marbleClear').onclick=()=>{course().pieces=[];stopRun();save();};
+by('marbleUndo').onclick=()=>{course().pieces.pop();save();};
+by('marbleReset').onclick=()=>{stopRun();status('');};
+by('marbleDrop').onclick=()=>{
+ if(plan)return;
+ const [x,y]=course().start;
+ if(balls.length>=35)balls.shift();
+ balls.push({x,y,vx:0,vy:0,spin:0,design:copy(draft)});
+};
+for(const button of studio.querySelectorAll('[data-tilt]'))button.onclick=()=>{tilt=button.dataset.tilt.split(',').map(Number);};
+board.onkeydown=event=>{
+ if(view!=='flat')return;
+ const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(dirs[event.key]){event.preventDefault();tilt=dirs[event.key];}
+};
+function point(event){
+ const rect=board.getBoundingClientRect();
+ return [Math.max(6,Math.min(W-6,(event.clientX-rect.left)*W/rect.width)),Math.max(6,Math.min(H-6,(event.clientY-rect.top)*H/rect.height))];
+}
+function pathFor(mark){
+ const {type,start,end,points}=mark;
+ if(type==='draw')return points;
+ if(type==='bumper')return [start];
+ if(type==='ramp')return [start,end];
+ const mid=[(start[0]+end[0])/2,(start[1]+end[1])/2+Math.min(65,distance(start,end)/3)];
+ return Array.from({length:17},(_,i)=>{
+  const t=i/16,s=1-t;
+  return start.map((v,j)=>s*s*v+2*s*t*mid[j]+t*t*end[j]);
+ });
+}
+board.onpointerdown=event=>{
+ if(event.button!==0)return;
+ const start=point(event),type=by('marbleTool').value;
+ if(type==='start'||type==='goal'){course()[type]=start;save();return;}
+ drawing={type,start,end:start,points:[start],id:event.pointerId};
+ board.setPointerCapture(event.pointerId);
+};
+function move(event){
+ if(drawing?.id!==event.pointerId)return;
+ drawing.end=point(event);
+ if(distance(drawing.end,drawing.points.at(-1))>=6)drawing.points.push(drawing.end);
+}
+board.onpointermove=move;
+board.onpointerup=event=>{
+ if(drawing?.id!==event.pointerId)return;
+ move(event);
+ let points=pathFor(drawing);
+ if(points.length===1&&drawing.type!=='bumper'){
+  const [x,y]=points[0];points=[[x,y],[Math.min(W-6,x+100),Math.min(H-6,y+(view==='side'?26:0))]];
+ }
+ if(drawing.type==='ramp'&&distance(...points)<6){
+  const [x,y]=points[0];points[1]=[Math.min(W-6,x+100),Math.min(H-6,y+(view==='side'?26:0))];
+ }
+ course().pieces.push({type:drawing.type,points});drawing=null;save();
+};
+board.onpointercancel=()=>{drawing=null;};
+const radius=11, edge=7;
+function collide(ball,a,b,width){
+ const dx=b[0]-a[0],dy=b[1]-a[1],length=dx*dx+dy*dy;
+ const t=length?Math.max(0,Math.min(1,((ball.x-a[0])*dx+(ball.y-a[1])*dy)/length)):0;
+ const x=ball.x-(a[0]+t*dx),y=ball.y-(a[1]+t*dy),m=Math.hypot(x,y), gap=radius+width-m;
+ if(gap<=0)return;
+ const nx=m>.0001?x/m:0,ny=m>.0001?y/m:-1;
+ ball.x+=nx*gap;ball.y+=ny*gap;
+ const approach=ball.vx*nx+ball.vy*ny;
+ if(approach<0){
+  ball.vx-=approach*1.18*nx;ball.vy-=approach*1.18*ny;
+ }
+}
+function rails(piece,visit){
+ if(piece.type==='bumper'){visit(piece.points[0],piece.points[0],12);return;}
+ for(let i=1;i<piece.points.length;i++)visit(piece.points[i-1],piece.points[i],edge);
+}
+function physics(dt){
+ const {pieces,goal}=course(), flat=view==='flat';
+ for(const ball of balls){
+  ball.vx+=tilt[0]*480*dt;
+  ball.vy+=(flat?tilt[1]*480:700)*dt;
+  const drag=Math.exp(-dt*(flat?1.15:.19));
+  ball.vx*=drag;ball.vy*=drag;
+  const speed=Math.hypot(ball.vx,ball.vy);
+  if(speed>580){ball.vx*=580/speed;ball.vy*=580/speed;}
+  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.spin+=ball.vx*dt/radius+ball.vy*dt/radius*.32;
+  for(const piece of pieces)rails(piece,(a,b,width)=>collide(ball,a,b,width));
+  if(flat){
+   const rim=radius+edge;
+   if(ball.x<rim||ball.x>W-rim){ball.x=Math.max(rim,Math.min(W-rim,ball.x));ball.vx*=-.24;}
+   if(ball.y<rim||ball.y>H-rim){ball.y=Math.max(rim,Math.min(H-rim,ball.y));ball.vy*=-.24;}
+  }
+  if(distance([ball.x,ball.y],goal)<21){
+   ball.done=true;status('Finish reached · '+(++reached));
+  }
+ }
+ balls=balls.filter(ball=>!ball.done&&ball.y<H+35&&ball.x>-35&&ball.x<W+35);
+}
+function path(points){
+ ctx.beginPath();ctx.moveTo(...points[0]);
+ for(const p of points.slice(1))ctx.lineTo(...p);
+}
+function pieceArt(piece,ghost=false){
+ const {points,type}=piece;
+ ctx.save();ctx.globalAlpha=ghost?.55:1;
+ if(type==='bumper'){
+  const [x,y]=points[0];
+  ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fillStyle='#9c633f';ctx.fill();
+  ctx.beginPath();ctx.arc(x-2,y-2,6,0,Math.PI*2);ctx.strokeStyle='#f6ce92';ctx.stroke();
+ }else if(plan){
+  path(points);ctx.lineWidth=3;ctx.strokeStyle='#967553';ctx.setLineDash([6,4]);ctx.stroke();
+ }else{
+  ctx.lineJoin='round';ctx.lineCap='round';
+  path(points);ctx.strokeStyle='#311a11';ctx.lineWidth=19;ctx.stroke();
+  ctx.strokeStyle='#a26240';ctx.lineWidth=14;ctx.stroke();
+  ctx.translate(0,-3);path(points);ctx.lineWidth=2;ctx.strokeStyle='#e9b078';ctx.stroke();
+ }
+ ctx.restore();
+}
+function circle(x,y,r,color){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+}
+function renderCourse(){
+ const {pieces,start,goal}=course();
+ const gradient=ctx.createLinearGradient(0,0,0,H);
+ gradient.addColorStop(0,plan?'#eee0c1':view==='flat'?'#b27a4e':'#553729');
+ gradient.addColorStop(1,plan?'#c9b091':view==='flat'?'#7e4c33':'#271913');
+ ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
+ ctx.lineWidth=1;ctx.strokeStyle=plan?'#83674745':'#f4c49230';
+ for(let y=24;y<H;y+=24){
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+ }
+ if(plan){
+  for(let x=24;x<W;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  ctx.fillStyle='#533f2c';ctx.font='14px system-ui';ctx.fillText('HIGH END',14,22);ctx.fillText('LOW END',14,H-12);
+ }
+ if(view==='flat'){
+  ctx.strokeStyle='#512c1b';ctx.lineWidth=14;ctx.strokeRect(6,6,W-12,H-12);
+  const [x,y]=tilt;
+  if(x||y){
+   const shade=ctx.createLinearGradient(W/2-x*W/2,H/2-y*H/2,W/2+x*W/2,H/2+y*H/2);
+   shade.addColorStop(0,'#ffffff20');shade.addColorStop(1,'#00000049');
+   ctx.fillStyle=shade;ctx.fillRect(7,7,W-14,H-14);
+  }
+ }
+ for(const piece of pieces)pieceArt(piece);
+ if(drawing)pieceArt({type:drawing.type,points:pathFor(drawing)},true);
+ circle(...start,13,plan?'#515e5a':'#d6eee0');circle(...goal,21,'#ffd187');circle(...goal,15,'#b87b46');
+ for(const ball of balls)sphere(ctx,ball.x,ball.y,radius,ball.design,ball.spin);
+}
+let animation=0,last=0;
+function tick(now){
+ const dt=Math.min(.036,Math.max(0,(now-last)/1000));last=now;
+ if(view==='glass'){
+  angle+=dt*Number(by('marbleSpin').value)/22;
+  glass.clearRect(0,0,bench.width,bench.height);
+  sphere(glass,bench.width/2,bench.height/2,bench.height*.37,draft,angle);
+ }else{
+  if(!plan)for(let i=0;i<6;i++)physics(dt/6);
+  renderCourse();
+ }
+ animation=requestAnimationFrame(tick);
+}
+by('openMarbles').onclick=()=>{
+ if(!studio.open)studio.showModal();
+ last=performance.now();cancelAnimationFrame(animation);animation=requestAnimationFrame(tick);
+};
+studio.addEventListener('close',()=>{cancelAnimationFrame(animation);drawing=null;});
+controls();syncDraft();tray();mode('glass');
+})();
 </script>
 </body></html>
