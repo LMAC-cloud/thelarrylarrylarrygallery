@@ -76,7 +76,43 @@ body.candle-job #candleBench{width:96%;max-width:none;max-height:96%;margin:auto
 #waxSpectrum{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 #waxPalette button{font-size:12px}
 #waxPalette input{width:8em}
-#waxAmount{width:5em}
+
+</style>
+<style>
+
+body.candle-job{margin:0;overflow:hidden;background:#251914}
+body.candle-job>header,body.candle-job>main{display:none}
+body.candle-job #candleBench{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0}
+#candleBench{width:min(940px,98vw);max-height:96dvh;padding:8px 12px;overscroll-behavior:contain}
+#candleBench>header{position:static;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:2px 0 6px}
+#candleBench>header h2{font-size:1.15rem;margin:0 auto 0 0}
+#candleBench>header button,.candle-bench-tools button{width:auto;min-width:0;padding:4px 7px;font-size:12px;line-height:1.2;justify-self:start}
+.candle-bench-grid{align-items:start;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px}
+.candle-bench-view{display:grid;gap:4px;justify-items:center}
+#candleBench #candlePreview{width:min(100%,calc((100dvh - 74px)*1.16));height:auto;max-width:100%;border-radius:5px}
+#waxToolTray{justify-content:center;gap:3px}
+#waxToolTray img{width:clamp(25px,9%,57px);height:34px}
+.candle-bench-tools{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.candle-bench-tools>p,.candle-bench-tools>.row,.candle-bench-tools>label:has(input),.candle-bench-tools>#candleDyes{grid-column:1/-1}
+.candle-bench-tools label{font-size:12px;min-width:0;white-space:nowrap}
+.candle-bench-tools select,.candle-bench-tools input[type=text]{font-size:12px;min-width:0;padding:2px 5px}
+.candle-bench-tools .row{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+#candleSteps{margin:0;font-size:12px;min-height:1.4em}
+#candleDyes .dye-bottle{height:34px;min-width:20px;flex:0 0 25px;padding:0}
+#openWaxPalette{width:max-content}
+#waxTilt,#waxAmount{writing-mode:horizontal-tb;direction:ltr;appearance:none;width:clamp(85px,24vw,150px);height:6px;background:#826347;border-radius:0;margin:0 4px;vertical-align:middle}
+#waxTilt::-webkit-slider-thumb,#waxAmount::-webkit-slider-thumb{appearance:none;width:9px;height:14px;border-radius:0;background:#e4bf83}
+#waxTilt::-moz-range-thumb,#waxAmount::-moz-range-thumb{width:9px;height:14px;border:none;border-radius:0;background:#e4bf83}
+#tiltReadout,#candleMeasure{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
+#waxPalette{width:176px;padding:6px;right:7%;top:8%;box-sizing:border-box}
+#waxPaletteGrip{font-size:11px}
+#candleBench #waxWheel,#candleBench #waxSpectrum{width:156px;max-width:100%;height:auto;background:transparent;margin:3px auto;display:block}
+#candleBench #waxWheel{border-radius:50%;cursor:crosshair}
+#candleBench #waxSpectrum{cursor:crosshair}
+#waxPalette label{font-size:11px;margin:4px}
+@media(max-width:540px){.candle-bench-grid{grid-template-columns:1fr;gap:6px}#candleBench #candlePreview{width:min(68%,calc(30dvh*1.16))}#waxToolTray img{height:27px}}
+@media(max-height:550px) and (min-width:541px){#waxToolTray img{height:25px}#candleDyes .dye-bottle{height:26px}.candle-bench-tools{gap:3px}}
+
 </style>
 </head>
 <body>
@@ -910,13 +946,14 @@ controls();syncDraft();tray();mode('glass');
   <button type="button" id="openWaxPalette">Colour picker</button>
   <div id="waxPalette" hidden>
    <div id="waxPaletteGrip"><strong>Wax colour</strong><button id="closeWaxPalette" type="button">Close</button></div>
-   <canvas id="waxSpectrum" width="230" height="116" aria-label="Wax colour spectrum"></canvas>
+   <canvas id="waxWheel" width="156" height="156" aria-label="Round wax colour palette"></canvas>
+   <canvas id="waxSpectrum" width="156" height="32" aria-label="Rainbow and shade palette"></canvas>
    <label>Hex <input id="waxHex" value="#f3c167" maxlength="7" aria-label="Hex colour"></label>
    <input type="hidden" id="waxDye" value="#f3c167">
   </div>
   <div class="row"><label><input type="checkbox" id="waxStearin"> Mottle with stearin</label><label><input type="checkbox" id="waxIce"> Ice-cube pockets</label></div>
-  <div class="row"><label><input id="hideWax" type="checkbox"> Hide wax until reveal</label><label>Tilt <select id="waxTilt"><option value="0">Off</option><option value="-28">Left 28°</option><option value="-14">Left 14°</option><option value="14">Right 14°</option><option value="28">Right 28°</option></select></label><output id="tiltReadout" hidden></output></div>
-  <label>Layer measure <input type="number" min="0.25" max="100" step="0.25" value="40" id="waxAmount"><output id="candleMeasure">40%</output></label>
+  <div class="row"><label><input id="hideWax" type="checkbox"> Hide wax until reveal</label><label>Tilt <input id="waxTilt" type="range" min="-28" max="28" step="1" value="0"><output id="tiltReadout">Off</output></label></div>
+  <label>Layer measure <input type="range" min="0.25" max="100" step="0.25" value="40" id="waxAmount"><output id="candleMeasure">40%</output></label>
   <div class="row"><button id="waxWick">Set wick</button><button id="waxHeat">Heat wax</button><button id="waxMeasure">Fill measure</button><button id="waxPour">Pour layer</button></div>
   <div class="row"><button id="waxCool">Cool mold</button><button id="waxSetSlow">Let it set</button><button id="waxReveal">Unmold</button><button id="waxReset">New candle</button></div>
   <label>Candle name <input type="text" maxlength="60" id="waxName" placeholder="Homemade candle"></label>
@@ -956,7 +993,6 @@ controls();syncDraft();tray();mode('glass');
   for(const [id,value] of Object.entries(snapshot.options||{})){
    if(!optionIds.includes(id))continue;
    if(field(id).type==='checkbox')field(id).checked=!!value;
-   else if(id==='waxTilt')field(id).value=String([-28,-14,0,14,28].reduce((best,next)=>Math.abs(next-Number(value))<Math.abs(best-Number(value))?next:best,0));
    else field(id).value=value;
   }
  }
@@ -1149,7 +1185,7 @@ controls();syncDraft();tray();mode('glass');
   field('waxCarve').disabled=draft.step!=='revealed'||draft.listed;
   field('waxUndoCarve').disabled=(!draft.cuts.length&&!draft.carved)||draft.listed;
   field('waxCarve').setAttribute('aria-pressed',String(carving));
-  field('tiltReadout').value=field('waxTilt').value+'°';
+  field('tiltReadout').value=Number(field('waxTilt').value)?field('waxTilt').value+'°':'Off';
   field('waxReveal').disabled=draft.step!=='cooled';field('waxPNG').disabled=draft.step!=='revealed';
   field('waxBelt').disabled=draft.step!=='revealed'||draft.listed||(shiftMode&&!shiftToken);
   field('waxReveal').textContent=draft.mold==='carton'?'Peel carton':draft.mold==='sand'?'Lift from sand':'Unmold';
@@ -1237,24 +1273,38 @@ controls();syncDraft();tray();mode('glass');
   field('candleDyes').append(dye);
  }
  const waxPanel=field('waxPalette');
+ const wheel=field('waxWheel');
  const spectrum=field('waxSpectrum');
+ const circle=wheel.getContext('2d',{willReadFrequently:true});
  const colourMap=spectrum.getContext('2d',{willReadFrequently:true});
+ const radius=wheel.width/2;
+ const hueWheel=circle.createConicGradient(0,radius,radius);
+ for(let degree=0;degree<=360;degree+=60)hueWheel.addColorStop(degree/360,'hsl('+degree+' 100% 50%)');
+ const saturation=circle.createRadialGradient(radius,radius,0,radius,radius,radius);
+ saturation.addColorStop(0,'white');
+ saturation.addColorStop(1,'transparent');
+ circle.save();circle.beginPath();circle.arc(radius,radius,radius-1,0,Math.PI*2);circle.clip();
+ circle.fillStyle=hueWheel;circle.fillRect(0,0,wheel.width,wheel.height);
+ circle.fillStyle=saturation;circle.fillRect(0,0,wheel.width,wheel.height);circle.restore();
  for(let x=0;x<spectrum.width;x++){
   const ramp=colourMap.createLinearGradient(0,0,0,spectrum.height);
-  ramp.addColorStop(0,'#fff');
+  ramp.addColorStop(0,'white');
   ramp.addColorStop(.5,'hsl('+x*360/spectrum.width+' 100% 50%)');
-  ramp.addColorStop(1,'#000');
+  ramp.addColorStop(1,'black');
   colourMap.fillStyle=ramp;colourMap.fillRect(x,0,1,spectrum.height);
  }
- function pickWaxColour(event){
-  const box=spectrum.getBoundingClientRect();
-  const x=Math.min(spectrum.width-1,Math.max(0,Math.floor((event.clientX-box.left)*spectrum.width/box.width)));
-  const y=Math.min(spectrum.height-1,Math.max(0,Math.floor((event.clientY-box.top)*spectrum.height/box.height)));
-  const pixel=colourMap.getImageData(x,y,1,1).data;
-  applyDye('#'+Array.from(pixel.slice(0,3),value=>value.toString(16).padStart(2,'0')).join(''));
+ for(const [surface,colors] of [[wheel,circle],[spectrum,colourMap]]){
+  const pick=event=>{
+   const box=surface.getBoundingClientRect();
+   const x=Math.min(surface.width-1,Math.max(0,Math.floor((event.clientX-box.left)*surface.width/box.width)));
+   const y=Math.min(surface.height-1,Math.max(0,Math.floor((event.clientY-box.top)*surface.height/box.height)));
+   const rgba=colors.getImageData(x,y,1,1).data;
+   if(rgba[3]<128)return;
+   applyDye('#'+Array.from(rgba.slice(0,3),value=>value.toString(16).padStart(2,'0')).join(''));
+  };
+  surface.onpointerdown=event=>{surface.setPointerCapture(event.pointerId);pick(event);};
+  surface.onpointermove=event=>{if(surface.hasPointerCapture(event.pointerId))pick(event);};
  }
- spectrum.onpointerdown=event=>{spectrum.setPointerCapture(event.pointerId);pickWaxColour(event);};
- spectrum.onpointermove=event=>{if(spectrum.hasPointerCapture(event.pointerId))pickWaxColour(event);};
  field('openWaxPalette').onclick=()=>{waxPanel.hidden=false;field('waxHex').value=field('waxDye').value;};
  field('closeWaxPalette').onclick=()=>{waxPanel.hidden=true;};
  field('waxHex').onchange=event=>{if(/^#[a-f0-9]{6}$/i.test(event.target.value))applyDye(event.target.value);};
