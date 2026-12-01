@@ -52,15 +52,22 @@ body:has(#work:not([hidden]) #candleFrame) main>.foot{display:none}
 @media(max-width:470px){.bank-titlebar{gap:6px}.hiring-note{font-size:.73rem}.bank-titlebar .balance{font-size:.73rem}}
 
 </style>
+<style>
+body>header{padding-inline:max(14px,calc((100vw - 1420px)/2));background:#234236}
+main{max-width:1460px;padding-inline:14px}
+main>nav{background:#234236;padding:4px 7px;border-radius:3px}
+main>nav button{border:0;padding:5px 8px}
+#candleFrame{height:clamp(345px,calc(100dvh - 100px),520px)}
+</style>
 </head><body>
 <header>
 <div class="bank-titlebar"><h1>Larry Larry Larry · Job Bank</h1><span class="hiring-note">We’re hiring</span><span class="balance" id="balance">0 Lar-Bucks</span></div>
 </header>
 <main>
 <nav aria-label="Job Bank sections">
- <button data-tab="jobs" aria-selected="true">Positions</button><button data-tab="store">Supply Counter</button><button data-tab="work">Workshop</button><button data-tab="case">Employee Shop Case</button><button data-tab="account">Lar Account</button><button data-tab="camp">Larry’s Camp</button><button id="openAdDesk">Advertising</button><button id="narratorSettings">Lar Narrator</button>
+ <button data-tab="jobs" aria-selected="true">Positions</button><button data-tab="store">Supply Counter</button><button data-tab="work">Workshop</button><button data-tab="case">Employee Shop Case</button><button data-tab="account">Lar Account</button><button data-tab="camp">Larry’s Camp</button><button id="openAdDesk">Advertising</button><button id="narratorSettings">Lar Narrator</button><button id="chessBreak" aria-label="Play chess against the computer">♟ Chess break</button>
 </nav>
-<div class="bank-quick bar"><div class="actions"><button id="gull">Click a seagull · +25 LB</button><a href="niagara_lar_casino.html">Visit Niagara ↗</a></div><button id="chessBreak" aria-label="Play chess against the computer">▦ ♟ Chess break</button><span id="shiftStatus"></span></div>
+<div class="bank-quick bar"><div class="actions"><button id="gull">Click a seagull · +25 LB</button><a href="niagara_lar_casino.html">Visit Niagara ↗</a></div><span id="shiftStatus"></span></div>
 <section id="jobs" class="tab"><h2>Available positions</h2><p>Workshops and assignments belong on <strong>larrylarrylarry.ca</strong>. Finished books, records, sprites and employee shop cases are meant for <strong>larrysvariety.ca</strong>. Both sides are fictional and free to play.</p><div id="jobsList" class="grid"></div></section>
 <section id="store" class="tab" hidden><div class="bar"><h2>Supply Counter</h2><a href="https://larrysvariety.ca/" target="_blank" rel="noopener">Visit Lar-Mazon ↗</a></div><p id="sale"></p><div id="supplyList" class="grid"></div></section>
 <section id="work" class="tab" hidden><div class="work-heading"><p id="workStatus"></p><button id="cancelShift" hidden>End shift</button></div><div id="workSpace"></div></section>
@@ -371,6 +378,10 @@ window.addEventListener('message',event=>{
  const frame=$('candleFrame');if(!frame||event.source!==frame.contentWindow||getActive()?.id!=='candle')return;
  if(location.protocol!=='file:'&&event.origin!==location.origin)return;
  const data=event.data;if(!data||typeof data!=='object')return;
+ if(data.type==='lar-candle-height'){
+  if(Number.isFinite(data.height))frame.style.height=Math.max(260,Math.min(1500,data.height))+'px';
+  return;
+ }
  if(data.type==='lar-candle-ready'){frame.contentWindow.postMessage({type:'lar-candle-authorize',token:state.shift.token,snapshot:state.shift.candleDraft},location.protocol==='file:'?'*':location.origin);return;}
  if(data.token!==state.shift.token)return;
  if(data.type==='lar-candle-draft'){
