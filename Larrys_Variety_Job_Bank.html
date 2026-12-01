@@ -248,6 +248,7 @@ function ownedSupplies(job){return supply.filter(item=>item.kit===job.kit&&state
 function listJobs(){
  $('jobsList').replaceChildren(...jobs.map(job=>{
   const node=card(job.name,job.description);
+  node.id='position-'+job.id;
   node.append(make('small',job.pay?job.kit+' · '+job.pay+' LB per finished shift':job.mode==='proposal'?'Proposed position':'Workshop preview · payroll integration planned'));
   const label=job.pay?(state.shift?.job===job.id?'Resume shift':'Start shift'):job.mode==='proposal'?'Coming later':job.mode==='brochure'?'Read brochure':'Open workshop';
   const owned=ownedSupplies(job);
@@ -785,5 +786,18 @@ if(transfer){
 
 if(!state.saleId)rotateSale();else render();
 setInterval(rotateSale,45000);
+const workshopLink = location.hash.match(/^#workshop=(perfume|candle|incense)$/);
+if (workshopLink) {
+ tab('jobs');
+ const position = $('position-'+workshopLink[1]);
+ const heading = $('jobs').querySelector('h2');
+ if (position) {
+  position.querySelector('button').focus({preventScroll:true});
+  position.scrollIntoView({block:'center'});
+ } else {
+  heading.insertAdjacentElement('afterend',make('p','The incense workshop hasn’t opened yet.'));
+  heading.scrollIntoView({block:'center'});
+ }
+}
 if(state.shift&&getActive()){ $('workSpace').append(button('Resume saved shift',()=>openShift(getActive()))); }
 </script></body></html>
