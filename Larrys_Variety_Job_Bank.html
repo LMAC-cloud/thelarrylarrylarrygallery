@@ -17,7 +17,8 @@
 #littleBoard button{border:0;border-radius:0;aspect-ratio:1;padding:0;font:clamp(22px,6vw,35px) Georgia,serif;color:#241e19}
 #littleBoard .light{background:#f4e6c7}#littleBoard .dark{background:#a58b6f}
 #littleBoard .selected{background:#e4b34d}#littleBoard .legal{box-shadow:inset 0 0 0 3px #637b4e}
-</style></head><body>
+</style><style>[hidden]{display:none!important}.gull-flight button{position:relative;width:75px;height:39px}.job-gull-wing{position:absolute;width:41px;height:14px;top:13px;border-top:5px solid #fafafa;border-radius:70% 70% 0 0}.job-gull-wing.left{left:0;transform:rotate(18deg)}.job-gull-wing.right{right:0;transform:rotate(-18deg)}</style>
+</head><body>
 <header>
 <div class="bar"><span>Larry Larry Larry · Job Bank</span><span class="balance" id="balance">0 Lar-Bucks</span></div>
 <h1>We’re hiring</h1>
@@ -236,7 +237,7 @@ function flock(){
  line.style.setProperty('--flight-time',(8+Math.random()*5)+'s');
  for(let i=0;i<count;i++){
   const bird=button('',()=>{bird.remove();gullPay();});bird.setAttribute('aria-label','Catch a passing seagull for 25 Lar-Bucks');
-  bird.innerHTML='<svg viewBox="0 0 60 32" aria-hidden="true"><path fill="#f5efe2" stroke="#43535c" stroke-width="2" d="M2 7C15 5 20 11 29 15c6-7 17-12 29-10-8 2-14 10-21 16-3 3-8 4-12 2C17 18 10 12 2 7z"/><path fill="#d59542" d="m37 19 7 1-8 3Z"/></svg>';
+  bird.innerHTML='<span class="job-gull-wing left"></span><span class="job-gull-wing right"></span>';
   line.append(bird);
  }
  $('gullSky').append(line);setTimeout(()=>line.remove(),14500);
@@ -245,20 +246,20 @@ function flock(){
 setTimeout(flock,1200);
 function getActive(){return jobs.find(job=>job.id===state.shift?.job);}
 function ownedSupplies(job){return supply.filter(item=>item.kit===job.kit&&state.stock[item.id]>0);}
+let selectedPosition = null;
 function listJobs(){
  $('jobsList').replaceChildren(...jobs.map(job=>{
   const node=card(job.name,job.description);
   node.id='position-'+job.id;
   node.append(make('small',job.pay?job.kit+' · '+job.pay+' LB per finished shift':job.mode==='proposal'?'Proposed position':'Workshop preview · payroll integration planned'));
-  const label=job.pay?(state.shift?.job===job.id?'Resume shift':'Start shift'):job.mode==='proposal'?'Coming later':job.mode==='brochure'?'Read brochure':'Open workshop';
-  const owned=ownedSupplies(job);
-  let choose;
-  if(job.pay&&owned.length>1&&state.shift?.job!==job.id){
-   choose=make('select');choose.setAttribute('aria-label',job.name+' material brand');
-   for(const kit of owned)choose.add(new Option(kit.brand+' · '+state.stock[kit.id]+' in stock',kit.id));
-   node.append(choose);
-  }
-  const action=button(label,()=>start(job,choose?.value));if(job.mode==='proposal')action.disabled=true;
+  const label=job.pay?(state.shift?.job===job.id?'Resume shift':'Choose position'):job.mode==='proposal'?'Coming later':job.mode==='brochure'?'Read brochure':'Open workshop';
+  const action=button(label,()=>{
+   if (!job.pay || state.shift?.job===job.id) { start(job); return; }
+   selectedPosition=job;
+   tab('store');
+   $('sale').scrollIntoView({block:'nearest'});
+  });
+  if(job.mode==='proposal')action.disabled=true;
   node.append(action);return node;
  }));
 }
@@ -266,15 +267,25 @@ function listSupply(){
  function price(item){return item.id===state.saleId?Math.ceil(item.price*.64):item.price;}
  const discounted=supply.find(item=>item.id===state.saleId);
  $('sale').textContent=discounted?'Flash sale · '+discounted.brand+' '+discounted.kit+' · '+price(discounted)+' LB':'The next sale will appear here.';
- $('supplyList').replaceChildren(...supply.map(item=>{
+ const current=selectedPosition;
+ const visible=current?supply.filter(item=>item.kit===current.kit):supply;
+ $('supplyList').replaceChildren(...visible.map(item=>{
   const node=card(item.kit,item.brand+' · '+price(item)+' LB');
   node.append(make('small','In your stockroom: '+(state.stock[item.id]||0)));
   node.append(button('Buy one',()=>{
    if(state.balance<price(item)){toast('Collect a few seagulls first.');return;}
    state.stock[item.id]=(state.stock[item.id]||0)+1;change(-price(item),'Supply Counter · '+item.brand+' '+item.kit);persist();render();
   }));
+  if(current && state.stock[item.id]>0){
+   node.append(button('Start shift',()=>start(current,item.id)));
+  }
   return node;
  }));
+ if(current){
+  const header=card(current.name,'Choose supplies for this position.');
+  header.append(button('View all supplies',()=>{selectedPosition=null;render();}));
+  $('supplyList').prepend(header);
+ }
 }
 function render(){
  $('balance').textContent=state.balance+' Lar-Bucks';
@@ -348,6 +359,8 @@ function design(job){
  $('productName').value=job.id==='soap'?soaps[0][0]:'';
  $('productBlurb').value='';$('productPrice').value=job.pay+12;
  $('bottleRow').hidden=!['perfume','shampoo'].includes(job.id);
+ $('productStripe').closest('label').hidden=job.id==='perfume';
+ $('productPattern').closest('label').hidden=job.id==='perfume';
  $('soapStyleRow').hidden=$('sliceSoap').hidden=job.id!=='soap';
  $('mainNote').value='Spearmint';$('secondNote').value='Patchouli';soapSlices=0;
  if(job.id==='soap'){ $('soapStyle').selectedIndex=0;setSoap(); }
