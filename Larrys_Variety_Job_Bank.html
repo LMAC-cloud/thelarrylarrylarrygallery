@@ -25,15 +25,15 @@
 <small>Fictional employment, products and currency. No real purchases or cash value.</small>
 </header>
 <main>
-<div class="bar"><div class="actions"><button id="gull">🐾 Gull feet · +25 LB</button><a href="Niagara_Lar_Bucks_Link_02.html" target="_blank" rel="noopener">Visit Niagara ↗</a></div><button id="chessBreak" aria-label="Play chess against the computer">▦ ♟ Chess break</button><span id="shiftStatus"></span></div>
+<div class="bar"><div class="actions"><button id="gull">Click a seagull · +25 LB</button><a href="Niagara_Lar_Bucks_Link_02.html">Visit Niagara ↗</a></div><button id="chessBreak" aria-label="Play chess against the computer">▦ ♟ Chess break</button><span id="shiftStatus"></span></div>
 <nav aria-label="Job Bank sections">
  <button data-tab="jobs" aria-selected="true">Positions</button><button data-tab="store">Supply Counter</button><button data-tab="work">Workshop</button><button data-tab="case">Employee Shop Case</button><button data-tab="account">Lar Account</button><button data-tab="camp">Larry’s Camp</button><button id="openAdDesk">Advertising</button><button id="narratorSettings">Lar Narrator</button>
 </nav>
-<section id="jobs" class="tab"><h2>Available positions</h2><p>Workshops and assignments belong on <strong>larrylarrylarry.ca</strong>. Finished books, records, sprites and employee shop cases are meant for <strong>larrysvariety.ca</strong>. Both sides are fictional and free to play.</p><div class="actions"><a href="https://larrysvariety.ca/Starfield_Typewriter.html" target="_blank" rel="noopener">Visit Starfield Typewriter ↗</a></div><div id="jobsList" class="grid"></div></section>
-<section id="store" class="tab" hidden><div class="bar"><h2>Supply Counter</h2><a href="https://larrysvariety.ca/Larrys_Variety_Department_Store.html" target="_blank" rel="noopener">Visit Lar-Mazon ↗</a></div><p id="sale"></p><div id="supplyList" class="grid"></div></section>
+<section id="jobs" class="tab"><h2>Available positions</h2><p>Workshops and assignments belong on <strong>larrylarrylarry.ca</strong>. Finished books, records, sprites and employee shop cases are meant for <strong>larrysvariety.ca</strong>. Both sides are fictional and free to play.</p><div id="jobsList" class="grid"></div></section>
+<section id="store" class="tab" hidden><div class="bar"><h2>Supply Counter</h2><a href="https://larrysvariety.ca/" target="_blank" rel="noopener">Visit Lar-Mazon ↗</a></div><p id="sale"></p><div id="supplyList" class="grid"></div></section>
 <section id="work" class="tab" hidden><h2>Workshop</h2><p id="workStatus"></p><div class="actions"><button id="cancelShift" hidden>End shift</button></div><div id="workSpace"></div></section>
 <section id="case" class="tab" hidden><h2>Employee Shop Case</h2><p>Make the work here, then take the finished PNG or book to the Larry’s Variety side.</p><div id="caseList" class="grid"></div></section>
-<section id="account" class="tab" hidden><h2>Lar Account</h2><p>Your balance, material purchases and paychecks on this browser. Use the linked Niagara edition to bring Lar-Bucks back. Your drafts stay here when you visit another page.</p><ol id="ledger"></ol></section>
+<section id="account" class="tab" hidden><h2>Lar Account</h2><p>Your balance, material purchases and paychecks on this browser. In Niagara, use Deposit Lar-Bucks to bring your balance back here. Your drafts stay here when you visit another page.</p><ol id="ledger"></ol></section>
 <section id="camp" class="tab" hidden><h2>Larry’s Camp brochure</h2><p>The licence application is still in the tray. In the meantime, the camp exists in simulations for the fictional Lar System. These mockups are imagined camp prototypes with no affiliation or endorsement.</p><div id="campList" class="grid"></div></section>
 <footer class="foot">This is a fictional shop and simulation. Nothing here is a real job, camp reservation, product offer or cosmetic recipe. Scents are descriptions and ideas. Lar-Bucks are game points. <a href="https://larrysvariety.ca/" target="_blank" rel="noopener">Larry’s Variety · finished work ↗</a> · <a href="https://larrysvariety.ca/Larrys_Variety_Scenery_Studio.html" target="_blank" rel="noopener">Scenery Studio on Larry’s Variety ↗</a></footer>
 </main>
@@ -84,7 +84,7 @@
 <dialog id="narrator">
  <div class="bar"><h2>Lar Narrator</h2><button id="narratorClose">Close</button></div>
  <div class="stack">
-  <label><span><input type="checkbox" id="narratorOn"> Read prompts and shop notices automatically</span></label>
+  <label><span><input type="checkbox" id="narratorOn"> Read workshop prompts and advertising introductions automatically</span></label>
   <label>Voice<select id="larVoice"></select></label>
   <label>Style<select id="larStyle"><option value="announcer">Larry · deep announcer</option><option value="calm">Studio reader</option><option value="bright">Bright catalogue voice</option></select></label>
   <label>Speed<input type="range" id="larRate" min=".6" max="1.35" step=".05" value=".9"></label>
@@ -172,7 +172,7 @@ chess.js/dist/esm/chess.js:
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const studio='Larrys_Glassworks_v09_Enson_Link.html';
+const studio='Larrys_Glassworks.html';
 const jobs=[
  ['candle','Candle maker','Wax & wick','Melt wax, mix dyes, pour layers and reveal a candle.',45,'bench'],
  ['soap','Soapworks maker','Soap base','Design a block and slice a bar. Add a matching candle scent.',38,'design'],
@@ -208,8 +208,18 @@ function load(){
  return {balance:0,ledger:[],case:[],stock:{},used:{},shift:null,camp:{},saleId:null};
 }
 let state=load(),editId,soapSlices=0,noticeTimer;
-function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch{toast('Browser storage is unavailable. Changes will last for this session.');}}
-function toast(message){narrate(message);$('notice').textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',3400);}
+let storageNoticeShown = false;
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(state));return true;}
+ catch{
+  if(!storageNoticeShown){
+   storageNoticeShown = true;
+   toast('Browser storage is unavailable. Changes will last for this session.');
+  }
+  return false;
+ }
+}
+function toast(message){$('notice').textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',3400);}
 function change(amount,label){state.balance+=amount;state.ledger.unshift({amount,label,at:Date.now()});state.ledger=state.ledger.slice(0,150);}
 function make(tag,content,cls){const node=document.createElement(tag);if(content!==undefined)node.textContent=content;if(cls)node.className=cls;return node;}
 function button(text,fn){const node=make('button',text);node.type='button';node.onclick=fn;return node;}
@@ -276,7 +286,7 @@ function render(){
 function start(job,kitId){
  if(job.mode==='brochure'){tab('camp');return;}
  if(job.mode==='external'||job.mode==='scenery'){
-  location.href=job.mode==='scenery'?'Moonlit_Cabinet_Animation_Bench_04.html':studio+(job.id==='maze'||job.id==='marble'?'#marbles':'');
+  location.href=job.mode==='scenery'?'Larrys_Variety_Scenery_Studio.html':studio+(job.id==='maze'||job.id==='marble'?'#marbles':'');
   return;
  }
  if(state.shift&&state.shift.job!==job.id){toast('Finish or end your current shift first.');tab('work');return;}
@@ -767,10 +777,10 @@ if(transfer){
  state.niagaraTransfers??={};
  const [,id,amountText]=transfer,amount=Number(amountText);
  if(amount>0&&!state.niagaraTransfers[id]){
-  state.niagaraTransfers[id]=true;change(amount,'Niagara transfer');persist();
+  state.niagaraTransfers[id]=true;change(amount,'Niagara transfer');
   toast('Niagara deposit · +'+amount+' Lar-Bucks');
  }
- try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+ if(persist()){try{history.replaceState(null,'',location.pathname+location.search);}catch{}}
 }
 
 if(!state.saleId)rotateSale();else render();
