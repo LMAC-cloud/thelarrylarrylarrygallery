@@ -350,7 +350,7 @@ function openShift(job){
  tab('work');
  if(job.mode==='bench'){
   if($('candleFrame')?.dataset.shift===state.shift.token)return;
-  const frame=make('iframe');frame.id='candleFrame';frame.dataset.shift=state.shift.token;frame.title='Artisan Studio Candle Workshop';frame.src=studio+'#candle-shift';
+  const frame=make('iframe');frame.id='candleFrame';frame.dataset.shift=state.shift.token;frame.title='Artisan Studio Candle Workshop';frame.src='Larrys_Candle_Workshop.html#candle-shift';
   $('workSpace').replaceChildren(frame);
  }else if(job.mode==='advertising'){
   $('workSpace').replaceChildren(button('Open Advertising Department',openAdDesk));openAdDesk();
