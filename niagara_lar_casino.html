@@ -2794,6 +2794,17 @@ body {
 #inspectionDecision .inspectButton:disabled {opacity:.5}
 @media (prefers-reduced-motion:reduce) {#inspection,#inspectionDecision .inspectButton {transition:none}}
 </style>
+<style>
+.fish.river-fish::before,.fish.river-fish::after {content:none!important;display:none!important}
+.paintingWrap:not(.immortalized) .paintingCanvas,.paintingWrap:not(.immortalized)[data-revealed="true"] .paintingCanvas {filter:blur(3.5px)!important;-webkit-filter:blur(3.5px)!important}
+#paintingTitle {font-size:12px;height:1.7rem;padding:2px 7px;border-width:1px}
+#inspectionTools .inspectButton#deblurButton {display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.paintingWrap[data-river-carrier^="barrel"]:not(.immortalized) .paintingArtMount {width:43%}
+.paintingWrap[data-river-carrier^="barrel"]:not(.immortalized) .paintingFrame::before {box-shadow:8px 0 0 #2e221b,1px 0 4px #000a!important}
+.paintingWrap[data-river-carrier^="barrel"]:not(.immortalized) .paintingFrame::after {box-shadow:-8px 0 0 #2e221b,1px 0 4px #000a!important}
+#lar-river-invite {position:fixed;z-index:95;transform:translate(-50%,-80%);padding:6px 10px;background:#24372e;color:#fff5d9;border:1px solid #b89964;border-radius:4px;text-decoration:none;font:700 13px Georgia,serif;white-space:nowrap;animation:lar-invite-in .2s ease-out}
+@keyframes lar-invite-in {from {opacity:0} to {opacity:1}}
+</style>
 </head>
 
 
@@ -2948,7 +2959,7 @@ body {
     <div id="inspectionTools">
         <div class="inspection-actions">
             <button type="button" class="inspectButton" id="titleButton">Show title · 20&nbsp;LB</button>
-            <button type="button" class="inspectButton" id="deblurButton">Reveal · 3&nbsp;LB</button>
+            <button type="button" class="inspectButton" id="deblurButton">Reveal 50&nbsp;LB</button>
         </div>
         <div class="inspection-actions" id="inspectionDecision">
             <button type="button" class="inspectButton" id="collectPainting">Collect</button>
@@ -4895,6 +4906,20 @@ function sendWorkshopProp() {
     const link = document.createElement('a');
     link.className = 'river-workshop river-workshop-' + kind;
     link.href = href;
+    link.onclick = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        document.getElementById('lar-river-invite')?.remove();
+        const rect = link.getBoundingClientRect();
+        const invite = document.createElement('a');
+        invite.id = 'lar-river-invite';
+        invite.href = href;
+        invite.textContent = kind === 'sofa' ? 'Open Scenery Studio' : 'Apply at Larry’s';
+        invite.style.left = Math.min(innerWidth-86,Math.max(86,rect.left+rect.width/2))+'px';
+        invite.style.top = Math.min(innerHeight-38,Math.max(30,rect.top))+'px';
+        document.body.append(invite);
+        setTimeout(() => invite.remove(), 5000);
+    };
     link.setAttribute('aria-label', label);
     const sprite = new Image();
     sprite.src = image;
@@ -5884,7 +5909,7 @@ function updateInspectionControls(animateReveal = false) {
     plaque.textContent = titled ? getPaintingTitle(image) : '';
     titleButton.textContent = titled ? 'Title shown' : 'Show title · 20 LB';
     titleButton.disabled = titled;
-    revealButton.textContent = 'Reveal · 3 LB';
+    revealButton.textContent = 'Reveal 50 LB';
     revealButton.disabled = revealed;
     inspectionPicture.style.transition = animateReveal ? 'filter 1.8s ease-out' : 'none';
     inspectionPicture.classList.toggle('popup-deblurred', revealed);
@@ -5917,7 +5942,7 @@ titleButton.onclick = () => {
 };
 
 revealButton.onclick = () => {
-    if (!payInspection(revealButton, 3)) return;
+    if (!payInspection(revealButton, 50)) return;
     paidInspectionImages.add(currentInspectionImage);
     const sky = findCurrentSkyPainting();
     if (sky) sky.dataset.approved = 'true';
