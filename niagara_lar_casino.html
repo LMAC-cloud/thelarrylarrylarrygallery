@@ -2582,6 +2582,10 @@ body {
 
 
 <body>
+<div style="position:fixed;right:10px;top:10px;z-index:2147483000;display:flex;gap:6px">
+<a href="Larrys_Variety_Job_Bank.html" style="background:#141d28;color:#fff;padding:6px 10px;text-decoration:none;border-radius:5px">Job Bank</a>
+<button type="button" id="jobBankDeposit">Deposit Lar-Bucks ↗</button>
+</div>
 <div id="bus-arrival" role="status"><span>Loading Niagara Falls…</span></div>
 
 
@@ -2598,7 +2602,7 @@ body {
     preload="auto">
 
     <source
-        src="Videos/NiagaraFalls.mp4"
+        src="https://larrysvariety.ca/Videos/NiagaraFalls.mp4"
         type="video/mp4">
 
 </video>
@@ -2688,11 +2692,11 @@ body {
         RETURN TO LARRY'S
     </button>
 
-    <a href="larrystampmerge.html" id="larCasinoButton" aria-label="Enter the LAR Stamp Casino">
+    <a href="https://larrysvariety.ca/larrystampmerge.html" id="larCasinoButton" aria-label="Enter the LAR Stamp Casino">
         <span class="casinoTokens" aria-hidden="true">
-            <img src="Artwork/LMAC-ArquaneTheQuietTeenPoet.jpg" alt="" draggable="false">
-            <img src="Artwork/LMAC-AstropopEffect.jpg" alt="" draggable="false">
-            <img src="Artwork/LMAC-AtGulliversMuseumOfAbstractArt.jpg" alt="" draggable="false">
+            <img src="https://larrysvariety.ca/Artwork/LMAC-ArquaneTheQuietTeenPoet.jpg" alt="" draggable="false">
+            <img src="https://larrysvariety.ca/Artwork/LMAC-AstropopEffect.jpg" alt="" draggable="false">
+            <img src="https://larrysvariety.ca/Artwork/LMAC-AtGulliversMuseumOfAbstractArt.jpg" alt="" draggable="false">
         </span>
         LAR CASINO
     </a>
@@ -2802,78 +2806,78 @@ body {
 
 <script>
 const images = [
-    "Artwork/LMAC-ArquaneTheQuietTeenPoet.jpg",
-    "Artwork/LMAC-AstropopEffect.jpg",
-    "Artwork/LMAC-AtGulliversMuseumOfAbstractArt.jpg",
-    "Artwork/LMAC-AylaDream.jpg",
-    "Artwork/LMAC-BarthesDilnsby.jpg",
-    "Artwork/LMAC-BeautifulConversations.jpg",
-    "Artwork/LMAC-BeBopASaurus.jpg",
-    "Artwork/LMAC-Blondie.jpg",
-    "Artwork/LMAC-BumblebeeVsOptimusPrime.jpg",
-    "Artwork/LMAC-ButSiddharthaWasLookingBeyondThePresent.jpg",
-    "Artwork/LMAC-BuzzardZilla.jpg",
-    "Artwork/LMAC-CallTheArtWorldAndInformThemOfThisArt.jpg",
-    "Artwork/LMAC-CanyonCross.jpg",
-    "Artwork/LMAC-CasparFreidric1800.jpg",
-    "Artwork/LMAC-Contentment.jpg",
-    "Artwork/LMAC-CrusoesBadger.jpg",
-    "Artwork/LMAC-CrusoesWizard.jpg",
-    "Artwork/LMAC-DarkHorsewoman.jpg",
-    "Artwork/LMAC-DesertCivilizationDance.jpg",
-    "Artwork/LMAC-DiamondMineLakeshore.jpg",
-    "Artwork/LMAC-DinosaurSpirit.jpg",
-    "Artwork/LMAC-DinosourFossil.jpg",
-    "Artwork/LMAC-DreamingWoman.jpg",
-    "Artwork/LMAC-EvilCabins.jpg",
-    "Artwork/LMAC-Gooseland.jpg",
-    "Artwork/LMAC-HelloThereEve.jpg",
-    "Artwork/LMAC-HistoryBook.jpg",
-    "Artwork/LMAC-HolidaySnapOfMyMerman.jpg",
-    "Artwork/LMAC-HowYouReallyFeltAtTheTime.jpg",
-    "Artwork/LMAC-Hulot.jpg",
-    "Artwork/LMAC-IcarusIcarus.jpg",
-    "Artwork/LMAC-IDon'tTrustLaoTsuNoMore.jpg",
-    "Artwork/LMAC-IndianaJonesJr.jpg",
-    "Artwork/LMAC-IndianaJr.jpg",
-    "Artwork/LMAC-InThunder.jpg",
-    "Artwork/LMAC-JoseKandontske.jpg",
-    "Artwork/LMAC-Journey'sJourney.jpg",
-    "Artwork/LMAC-LarkaVayYourHairdresser.jpg",
-    "Artwork/LMAC-LenoresHappyDay.jpg",
-    "Artwork/LMAC-LordStitchToothe.jpg",
-    "Artwork/LMAC-MarmouxltTheTrainedFrenchThing.jpg",
-    "Artwork/LMAC-MobySquid.jpg",
-    "Artwork/LMAC-MysticValley.jpg",
-    "Artwork/LMAC-NewNewCanadianArt.jpg",
-    "Artwork/LMAC-PinballChing.jpg",
-    "Artwork/LMAC-PlacesThatHaveBeen.jpg",
-    "Artwork/LMAC-Respect.jpg",
-    "Artwork/LMAC-RobinsonLand.jpg",
-    "Artwork/LMAC-RoncesvallesJazzRacket.jpg",
-    "Artwork/LMAC-SacredSanctuary.jpg",
-    "Artwork/LMAC-SandpiperFlats.jpg",
-    "Artwork/LMAC-TheApproachingSeaDragon.jpg",
-    "Artwork/LMAC-TheBirdEmpress.jpg",
-    "Artwork/LMAC-TheCarnivalGhostsVacation.jpg",
-    "Artwork/LMAC-TheCavemansTV.jpg",
-    "Artwork/LMAC-TheDreamOfSleep.jpg",
-    "Artwork/LMAC-TheElectricFox.jpg",
-    "Artwork/LMAC-TheEmbarrasingAirportIncident.jpg",
-    "Artwork/LMAC-TheGoyaOfMay.jpg",
-    "Artwork/LMAC-TheHoneyBee.jpg",
-    "Artwork/LMAC-TheMonkey'sLunch.jpg",
-    "Artwork/LMAC-TheMustardSeedPrincipleAlien.jpg",
-    "Artwork/LMAC-TheSeaGoat.jpg",
-    "Artwork/LMAC-TheSlap.jpg",
-    "Artwork/LMAC-TheSupposedToBeUnpretentiousSage.jpg",
-    "Artwork/LMAC-TheWeepyMakeupSaleslady.jpg",
-    "Artwork/LMAC-TimeFreeScape.jpg",
-    "Artwork/LMAC-ToTheCaveOfSomethingSpecific.jpg",
-    "Artwork/LMAC-TumbleWeet.jpg",
-    "Artwork/LMAC-VantageShift.jpg",
-    "Artwork/LMAC-WatershipNow.jpg",
-    "Artwork/LMAC-WhySilenceIsGolden.jpg"
+    "https://larrysvariety.ca/Artwork/LMAC-ArquaneTheQuietTeenPoet.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-AstropopEffect.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-AtGulliversMuseumOfAbstractArt.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-AylaDream.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-BarthesDilnsby.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-BeautifulConversations.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-BeBopASaurus.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-Blondie.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-BumblebeeVsOptimusPrime.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-ButSiddharthaWasLookingBeyondThePresent.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-BuzzardZilla.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-CallTheArtWorldAndInformThemOfThisArt.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-CanyonCross.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-CasparFreidric1800.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-Contentment.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-CrusoesBadger.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-CrusoesWizard.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-DarkHorsewoman.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-DesertCivilizationDance.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-DiamondMineLakeshore.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-DinosaurSpirit.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-DinosourFossil.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-DreamingWoman.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-EvilCabins.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-Gooseland.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-HelloThereEve.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-HistoryBook.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-HolidaySnapOfMyMerman.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-HowYouReallyFeltAtTheTime.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-Hulot.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-IcarusIcarus.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-IDon'tTrustLaoTsuNoMore.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-IndianaJonesJr.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-IndianaJr.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-InThunder.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-JoseKandontske.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-Journey'sJourney.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-LarkaVayYourHairdresser.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-LenoresHappyDay.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-LordStitchToothe.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-MarmouxltTheTrainedFrenchThing.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-MobySquid.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-MysticValley.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-NewNewCanadianArt.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-PinballChing.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-PlacesThatHaveBeen.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-Respect.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-RobinsonLand.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-RoncesvallesJazzRacket.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-SacredSanctuary.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-SandpiperFlats.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheApproachingSeaDragon.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheBirdEmpress.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheCarnivalGhostsVacation.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheCavemansTV.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheDreamOfSleep.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheElectricFox.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheEmbarrasingAirportIncident.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheGoyaOfMay.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheHoneyBee.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheMonkey'sLunch.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheMustardSeedPrincipleAlien.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheSeaGoat.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheSlap.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheSupposedToBeUnpretentiousSage.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TheWeepyMakeupSaleslady.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TimeFreeScape.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-ToTheCaveOfSomethingSpecific.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-TumbleWeet.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-VantageShift.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-WatershipNow.jpg",
+    "https://larrysvariety.ca/Artwork/LMAC-WhySilenceIsGolden.jpg"
 ];
 </script>
 
@@ -6999,5 +7003,39 @@ document.getElementById('gorgeousButton').addEventListener('click', function(e) 
 
 </script>
 
-</body>
+<script>
+document.getElementById('jobBankDeposit').onclick=()=>{
+ const amount=Math.max(0,Math.min(999999999,Math.floor(larBucks)));
+ if(!amount){alert('Click the seagulls to earn Lar-Bucks first.');return;}
+ if(!confirm('Move '+amount+' Lar-Bucks from Niagara to the Job Bank?'))return;
+ const jobBankKey='larrys-job-bank-01';
+ let account;
+ let previousNiagaraBalance;
+ try{
+  account=JSON.parse(localStorage.getItem(jobBankKey)) ??
+   {balance:0,ledger:[],case:[],stock:{},used:{},shift:null,camp:{},saleId:null};
+  if(!Number.isFinite(account.balance)||!Array.isArray(account.ledger)){
+   throw new Error('Invalid Job Bank balance');
+  }
+  account.balance+=amount;
+  account.ledger.unshift({amount,label:'Niagara transfer',at:Date.now()});
+  account.ledger=account.ledger.slice(0,150);
+  previousNiagaraBalance=localStorage.getItem('larBucks');
+  localStorage.setItem('larBucks',String(larBucks-amount));
+  try{
+   localStorage.setItem(jobBankKey,JSON.stringify(account));
+  }catch(error){
+   if(previousNiagaraBalance===null)localStorage.removeItem('larBucks');
+   else localStorage.setItem('larBucks',previousNiagaraBalance);
+   throw error;
+  }
+ }catch{
+  alert('Could not move your Lar-Bucks. Check that browser storage is available.');
+  return;
+ }
+ larBucks-=amount;
+ updateSavedCounter();
+ location.href='Larrys_Variety_Job_Bank.html';
+};
+</script></body>
 </html>
