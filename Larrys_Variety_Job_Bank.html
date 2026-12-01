@@ -18,21 +18,52 @@
 #littleBoard .light{background:#f4e6c7}#littleBoard .dark{background:#a58b6f}
 #littleBoard .selected{background:#e4b34d}#littleBoard .legal{box-shadow:inset 0 0 0 3px #637b4e}
 </style><style>[hidden]{display:none!important}.gull-flight button{position:relative;width:75px;height:39px}.job-gull-wing{position:absolute;width:41px;height:14px;top:13px;border-top:5px solid #fafafa;border-radius:70% 70% 0 0}.job-gull-wing.left{left:0;transform:rotate(18deg)}.job-gull-wing.right{right:0;transform:rotate(-18deg)}</style>
+<style>
+
+body>header{padding:8px max(12px,calc((100vw - 1180px)/2))}
+.bank-titlebar{display:flex;align-items:center;gap:12px;min-height:29px}
+.bank-titlebar h1{font-size:clamp(.96rem,2.5vw,1.32rem);line-height:1.2;margin:0}
+.bank-titlebar .balance{margin-left:auto;white-space:nowrap;font-size:.85rem}
+.hiring-note{font:italic .87rem Georgia,serif;color:#e7d4a2;white-space:nowrap}
+main{padding-top:7px}
+main>nav{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:0 0 5px;padding:1px 0;overflow-x:auto}
+main>nav button{flex:none;white-space:nowrap;padding:5px 8px;font-size:.8rem}
+.bank-quick{padding:2px 0;gap:7px;min-height:26px;font-size:.75rem}
+.bank-quick button,.work-heading button{padding:3px 7px;font-size:.75rem}
+.work-heading{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.work-heading p{margin:3px 0;font-size:.82rem}
+body:has(#work:not([hidden]) #candleFrame) .bank-quick,
+body:has(#work:not([hidden]) #candleFrame) main>.foot{display:none}
+#work:has(#candleFrame) {margin-block:0;padding-block:0}
+#candleFrame{display:block;width:100%;height:calc(100dvh - 112px);border:0;background:#211814}
+#design{width:min(840px,96vw);max-height:96dvh;padding:10px 14px}
+#designForm{gap:7px}
+#designForm h2{font-size:1.3rem}
+.design-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.95fr);align-items:start;gap:12px}
+.design-picture{min-width:0}
+#designPreview{max-height:38dvh;object-fit:contain}
+.design-fields{display:grid;gap:6px}
+#design label{font-size:.78rem;gap:3px}
+#design input,#design select,#design textarea,#design button{font-size:.82rem;padding:4px 6px}
+#design textarea{min-height:3em}
+#design .design-save{justify-self:center;padding-inline:14px}
+#writingDesk,#advertDesk{max-height:96dvh;padding:12px}
+@media(max-width:640px){.design-columns{grid-template-columns:1fr}#designPreview{max-height:21dvh}}
+@media(max-width:470px){.bank-titlebar{gap:6px}.hiring-note{font-size:.73rem}.bank-titlebar .balance{font-size:.73rem}}
+
+</style>
 </head><body>
 <header>
-<div class="bar"><span>Larry Larry Larry · Job Bank</span><span class="balance" id="balance">0 Lar-Bucks</span></div>
-<h1>We’re hiring</h1>
-<p>Enson, your mission is to capture and create things that might exist, then give them a place at Larry’s Variety.</p>
-<small>Fictional employment, products and currency. No real purchases or cash value.</small>
+<div class="bank-titlebar"><h1>Larry Larry Larry · Job Bank</h1><span class="hiring-note">We’re hiring</span><span class="balance" id="balance">0 Lar-Bucks</span></div>
 </header>
 <main>
-<div class="bar"><div class="actions"><button id="gull">Click a seagull · +25 LB</button><a href="niagara_lar_casino.html">Visit Niagara ↗</a></div><button id="chessBreak" aria-label="Play chess against the computer">▦ ♟ Chess break</button><span id="shiftStatus"></span></div>
 <nav aria-label="Job Bank sections">
  <button data-tab="jobs" aria-selected="true">Positions</button><button data-tab="store">Supply Counter</button><button data-tab="work">Workshop</button><button data-tab="case">Employee Shop Case</button><button data-tab="account">Lar Account</button><button data-tab="camp">Larry’s Camp</button><button id="openAdDesk">Advertising</button><button id="narratorSettings">Lar Narrator</button>
 </nav>
+<div class="bank-quick bar"><div class="actions"><button id="gull">Click a seagull · +25 LB</button><a href="niagara_lar_casino.html">Visit Niagara ↗</a></div><button id="chessBreak" aria-label="Play chess against the computer">▦ ♟ Chess break</button><span id="shiftStatus"></span></div>
 <section id="jobs" class="tab"><h2>Available positions</h2><p>Workshops and assignments belong on <strong>larrylarrylarry.ca</strong>. Finished books, records, sprites and employee shop cases are meant for <strong>larrysvariety.ca</strong>. Both sides are fictional and free to play.</p><div id="jobsList" class="grid"></div></section>
 <section id="store" class="tab" hidden><div class="bar"><h2>Supply Counter</h2><a href="https://larrysvariety.ca/" target="_blank" rel="noopener">Visit Lar-Mazon ↗</a></div><p id="sale"></p><div id="supplyList" class="grid"></div></section>
-<section id="work" class="tab" hidden><h2>Workshop</h2><p id="workStatus"></p><div class="actions"><button id="cancelShift" hidden>End shift</button></div><div id="workSpace"></div></section>
+<section id="work" class="tab" hidden><div class="work-heading"><p id="workStatus"></p><button id="cancelShift" hidden>End shift</button></div><div id="workSpace"></div></section>
 <section id="case" class="tab" hidden><h2>Employee Shop Case</h2><p>Make the work here, then take the finished PNG or book to the Larry’s Variety side.</p><div id="caseList" class="grid"></div></section>
 <section id="account" class="tab" hidden><h2>Lar Account</h2><p>Your balance, material purchases and paychecks on this browser. In Niagara, use Deposit Lar-Bucks to bring your balance back here. Your drafts stay here when you visit another page.</p><ol id="ledger"></ol></section>
 <section id="camp" class="tab" hidden><h2>Larry’s Camp brochure</h2><p>The licence application is still in the tray. In the meantime, the camp exists in simulations for the fictional Lar System. These mockups are imagined camp prototypes with no affiliation or endorsement.</p><div id="campList" class="grid"></div></section>
@@ -40,16 +71,15 @@
 </main>
 <dialog id="design">
  <form class="stack" id="designForm"><div class="bar"><h2 id="designTitle"></h2><button type="button" class="chess-from-design" aria-label="Open mini chess">▦ ♟</button><button type="button" id="closeDesign">Close</button></div>
- <canvas id="designPreview" width="440" height="190" aria-label="Product preview"></canvas>
+ <div class="design-columns"><div class="design-picture"><canvas id="designPreview" width="440" height="190" aria-label="Product preview"></canvas><p id="recipe"></p></div><div class="design-fields">
  <label>Product name<input id="productName" required maxlength="60"></label>
  <div class="actions"><label>Colour<input id="productColor" type="color" value="#82b78a"></label><label>Stripe colour<input id="productStripe" type="color" value="#fff0ca"></label><label>Pattern<select id="productPattern"><option>Striped</option><option>Solid</option><option>Speckled</option></select></label></div>
  <label id="soapStyleRow" hidden>Soap style<select id="soapStyle"></select></label>
  <label id="bottleRow" hidden>Bottle<select id="bottleStyle"><option>Round glass</option><option>Tall square</option><option>Fluted</option></select></label>
  <div class="actions"><label>Main note or flavour<select id="mainNote"></select></label><label>Second note<select id="secondNote"></select></label><button type="button" id="sliceSoap" hidden>Slice a bar</button></div>
- <p id="recipe"></p>
  <label>Shop blurb<textarea id="productBlurb" maxlength="260" rows="2"></textarea></label>
  <label>Price in Lar-Bucks<input id="productPrice" type="number" min="1" max="9999" required></label>
- <button>Save to case and collect paycheck</button></form>
+ </div></div><button class="design-save">Save to case and collect paycheck</button></form>
 </dialog>
 <dialog id="writingDesk">
  <form id="writingForm" class="stack">
