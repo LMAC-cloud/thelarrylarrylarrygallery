@@ -2,14 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Haiku · Blarney’s Sandbar</title>
+<title>Haiku · Pigasus and the Professor</title>
 <style>
 :root{color-scheme:dark;--paper:#f0e1bf;--ink:#352c29;--gold:#d4ae78;--sea:#0f2830;--machine-width:min(570px,calc(100vw - 110px));font:16px system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#091921;color:#f4e5c7;overflow-x:hidden}button,input,textarea{font:inherit}button{cursor:pointer;border:0;background:#243a3c;color:#f7e7c4;border-radius:3px;padding:7px 11px}button:hover{background:#3d5350}button:disabled{opacity:.47;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ffe7a3;outline-offset:3px}[hidden]{display:none!important}
 #cove{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.5s;pointer-events:none}.sea-ready #cove{opacity:1}
 #title{position:fixed;inset:0;display:grid;place-content:center;z-index:6;pointer-events:none;margin:0;font:clamp(75px,14vw,200px)/1 Georgia,serif;font-weight:normal;letter-spacing:.14em;color:#f1ddb5;opacity:0;animation:title 3.1s both}
 @keyframes title{0%,100%{opacity:0;transform:translateY(8px)}30%,60%{opacity:1;transform:translateY(0)}}
-#top-tools{position:fixed;z-index:8;bottom:14px;left:50%;transform:translateX(-50%)}#top-tools button{background:#122528e6;font-size:12px}
+#opening-gate{position:fixed;z-index:8;inset:0;display:grid;place-content:center;background:#091921}
+#opening-gate button{background:none;color:#f0dab0;font:clamp(45px,8vw,92px)/1 Georgia,serif;letter-spacing:.07em;padding:18px 28px}
+#opening-gate small{display:block;letter-spacing:0;font:12px system-ui,sans-serif;color:#d1c1a8;margin-top:16px;text-align:center}
+#title{animation:none}.intro-playing #title{animation:title 3.1s both}
+#pig:disabled{opacity:.84;cursor:default}
 .machine-extras{display:flex;justify-content:center;align-items:center;gap:5px 8px;flex-wrap:wrap;margin:7px 0 1px}
 .machine-extras button,.machine-extras select{background:#243c3b;color:#f6e4bd;padding:4px 6px;border:0;border-radius:3px;font:11px system-ui,sans-serif}
 .machine-extras label,.machine-extras output{font:11px system-ui,sans-serif;color:#eedab8}
@@ -84,8 +88,8 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
 <body>
 <canvas id="cove" aria-hidden="true"></canvas>
 <h1 id="title">haiku</h1>
-<div id="top-tools"><button id="skip" type="button">Skip opening</button></div>
-<button id="pig" type="button" aria-label="Open Poetry Bank" tabindex="-1">
+<div id="opening-gate"><button id="open-haiku" type="button" aria-label="Open Haiku">haiku<small>Click to begin</small></button></div>
+<button id="pig" type="button" aria-label="Open Pigasus’s Poetry Bank" tabindex="-1">
   <span class="pig-float" aria-hidden="true"><i class="wing far"></i><i class="pig-tail"></i><i class="pig-body"></i><i class="pig-feet"></i><i class="pig-head"></i><i class="pig-snout"></i><i class="wing"></i></span>
   <span id="balance" aria-hidden="true">0 / 9 lines</span>
 </button>
@@ -101,7 +105,7 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
   <button id="titles" type="button" hidden>Titles</button>
   <button id="remix" type="button" hidden>Mix again</button>
   <button id="voice" type="button" aria-pressed="true">Voices on</button>
-  <button id="echo" type="button" aria-pressed="true">Typing readback on</button>
+  <button id="echo" type="button" aria-pressed="true">Read sent lines on</button>
   <button id="replay-voice" type="button">Hear again</button>
   <span id="voyage-count">0 / 3 rounds</span>
 </div>
@@ -176,7 +180,7 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
     blarney:{lang:'en-IE',pattern:/connor|liam|sean|daniel|ryan|george/i,rate:.92,pitch:.91}
   };
   let voices=[], voiceOn=true, echoOn=true, welcomed=false, activeSpeech=null;
-  let echoTimer, spokenWords=[], echoQueue=[];
+  let launches=[], launching=false, arrivalPending=false, replayOpening=null;
   let rounds=[], traded=false, landed=false, docking=false, approach=0, larBucks=0, biscuit=false;
   let reading=null;
   if(speech){
@@ -190,10 +194,10 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
     voiceControl.setAttribute('aria-pressed',String(voiceOn));
     voiceControl.textContent=voiceOn?'Voices on':'Voices off';
     echoControl.setAttribute('aria-pressed',String(echoOn));
-    echoControl.textContent=echoOn?'Typing readback on':'Typing readback off';
+    echoControl.textContent=echoOn?'Read sent lines on':'Read sent lines off';
   }
   function stopVoice(){
-    clearTimeout(echoTimer);echoQueue=[];activeSpeech=null;
+    activeSpeech=null;
     speech?.cancel();
   }
   function pickVoice(spec){
@@ -203,48 +207,64 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
       ||english.find(v=>spec.pattern.test(v.name))
       ||english.find(v=>v.lang===spec.lang)||english[0];
   }
-  function say(role,text,interrupt=true){
-    if(!speech||!voiceOn||!text.trim())return;
+  function say(role,text,interrupt=true,done=()=>{}){
+    if(!speech||!voiceOn||!text.trim()){done();return;}
     if(interrupt)stopVoice();
     const spec=voiceSpecs[role], request=new SpeechSynthesisUtterance(text);
     request.lang=spec.lang;request.rate=spec.rate;request.pitch=spec.pitch;
     const voice=pickVoice(spec);if(voice)request.voice=voice;
     activeSpeech=request;
-    const finish=()=>{if(activeSpeech===request){activeSpeech=null;drainEcho();}};
+    const finish=()=>{if(activeSpeech===request){activeSpeech=null;done();}};
     request.onend=finish;request.onerror=finish;
     try{speech.speak(request);}catch{finish();}
   }
-  function welcome(){
-    if(welcomed||!voiceOn)return;
+  const openingVerse=[
+    'Fuffonbass here. Let Blarney mind the tide.',
+    'Give Pigasus three titles for the ride.',
+    'Kedge off the shoal. Send one line at a time.',
+    'Three rounds, and Silver scarce could match your rhyme.'
+  ].join(' ');
+  function welcome(done){
+    if(welcomed){done?.();return;}
     welcomed=true;
-    say('prof','Professor Fuffonbass, at your service. Give the winged bank three titles. Send it nine lines for a round of haiku. Complete three rounds, and we shall discover who is keeping watch on the sandbar.');
+    say('prof',openingVerse,true,done);
   }
-  function drainEcho(){
-    if(activeSpeech||!echoQueue.length||!voiceOn||!echoOn)return;
-    say('fancy',echoQueue.splice(0).join(' '),false);
+  function startWelcome(){
+    let finished=false;
+    const unlock=()=>{
+      if(finished)return;
+      finished=true;
+      clearTimeout(deadline);
+      replayOpening=null;
+      finishIntro();
+    };
+    const deadline=setTimeout(unlock,18000);
+    replayOpening=unlock;
+    welcome(unlock);
   }
-  function readTyped(flush=false){
-    if(!voiceOn||!echoOn||composing||!speech)return;
-    const text=writing.value;
-    const full=text.match(/\S+/g)||[];
-    if(!flush&&/\S$/.test(text))full.pop();
-    let common=0;
-    while(common<full.length&&full[common]===spokenWords[common])common++;
-    if(common<spokenWords.length&&full.length<=spokenWords.length&&!flush){
-      spokenWords=full;
+  function lineDuration(text) {
+    const words=text.match(/\S+/g)?.length||1;
+    return Math.max(2050,Math.min(14500,words*445+760));
+  }
+  function sendNextSlip(){
+    if(launching)return;
+    const entry=launches.shift();
+    if(!entry){
+      if(arrivalPending){arrivalPending=false;completeArrival();}
       return;
     }
-    echoQueue.push(...full.slice(common));
-    if(echoQueue.length>24)echoQueue.splice(0,echoQueue.length-24);
-    spokenWords=full;drainEcho();
+    launching=true;
+    const duration=lineDuration(entry);
+    animateDeposit(entry,duration);
+    if(echoOn)say('fancy',entry);
+    setTimeout(()=>{launching=false;sendNextSlip();},duration);
   }
-  function echoTyping(){
-    clearTimeout(echoTimer);
-    if(/\s$/.test(writing.value))readTyped();
-    else echoTimer=setTimeout(()=>readTyped(true),650);
-  }
-  function greetAfterGesture(){
-    if(!welcomed)welcome();
+  function completeArrival(){
+    status();
+    announce(roundNo===3?'Nine poems banked. A sandbar lies ahead.':'Dawn. Read your poems or start the next round from Titles.');
+    pig.focus({preventScroll:true});
+    if(roundNo===3)beginDocking();
+    else say('prof','Your verse is safe; let Pigasus alight. Open Titles, tack about, and write.');
   }
   function poemSpeech(poem){
     return [poem.title,...poem.lines.filter(Boolean)].join('. ');
@@ -254,22 +274,20 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
   }
   voiceControl.onclick=()=>{
     voiceOn=!voiceOn;voiceUI();remember();
-    if(!voiceOn)stopVoice();
+    if(!voiceOn){stopVoice();replayOpening?.();}
     else if(!welcomed)welcome();
     else if(viewing)readFront();
-    else say('prof','Narration on.');
+    else say('prof','The scuppers sing; the watch is set. I have a pocketful of couplets yet.');
   };
   echoControl.onclick=()=>{
     echoOn=!echoOn;
-    if(!echoOn){clearTimeout(echoTimer);echoQueue=[];spokenWords=writing.value.match(/\S+/g)||[];}
+    if(!echoOn&&activeSpeech?.lang===voiceSpecs.fancy.lang&&launching)stopVoice();
     voiceUI();remember();
   };
-  writing.addEventListener('input',echoTyping);
-  writing.addEventListener('compositionend',echoTyping);
   byId('replay-voice').onclick=()=>{
     if(viewing)readFront();
     else if(landed&&!traded)say('blarney',offerWords);
-    else{welcomed=false;welcome();}
+    else say('prof',openingVerse);
   };
   const copySet=set=>set.map(p=>({title:p.title,lines:[...p.lines]}));
   const validSet=set=>Array.isArray(set)&&set.length===3&&set.every(p=>p&&typeof p.title==='string'&&Array.isArray(p.lines)&&p.lines.length===3&&p.lines.every(x=>typeof x==='string'));
@@ -425,18 +443,19 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
   }
   function status(){
     const label=dealt+' / 9 '+(poems.some(p=>p.lines.includes(''))?'turns':'lines');
-    byId('titles').hidden=!completed();
-    byId('remix').hidden=!completed()||traded||!poems.some(p=>p.lines.some(Boolean));
+    byId('titles').hidden=!completed()||arrivalPending;
+    byId('remix').hidden=!completed()||arrivalPending||traded||!poems.some(p=>p.lines.some(Boolean));
     voyageUI();
     byId('balance').textContent=label;byId('line-count').textContent=label;
     writing.disabled=!started||completed();
     byId('deposit').disabled=writing.disabled;
-    anchor.disabled=!completed();
+    anchor.disabled=!completed()||arrivalPending;
     byId('writer-prompt').textContent=completed()
-      ?'The bank is full. Click the pig to read your three haiku.'
+      ?'The bank is full. Click Pigasus to read your three haiku.'
       :started?prompts[dealt]:'Click the pig and give your three poems titles.';
-    pig.classList.toggle('perched',completed());
-    pig.setAttribute('aria-label',completed()?'Reveal or close your completed haiku':'Open Poetry Bank, '+label);
+    pig.classList.toggle('perched',completed()&&!arrivalPending);
+    pig.disabled=arrivalPending;
+    pig.setAttribute('aria-label',completed()?'Pigasus: reveal or close your completed haiku':'Open Pigasus’s Poetry Bank, '+label);
     movePerch();
   }
   function showDesk(){
@@ -450,21 +469,24 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
   }
   function finishIntro(){
     timers.forEach(clearTimeout);
-    byId('title').hidden=true;byId('skip').hidden=true;
-    body.classList.add('sea-ready','pig-ready');pig.tabIndex=0;
+    byId('title').hidden=true;
+    body.classList.add('sea-ready','pig-ready');
+    pig.tabIndex=0;
     showDesk();
+    if(completed()&&roundNo===3&&!landed)setTimeout(beginDocking,reduce?0:1350);
   }
-  if(reduce)finishIntro();
-  else{
+  byId('open-haiku').onclick=()=>{
+    byId('opening-gate').hidden=true;
+    body.classList.add('intro-playing');
+    if(reduce){
+      byId('title').hidden=true;body.classList.add('sea-ready');startWelcome();
+      return;
+    }
     timers.push(setTimeout(()=>body.classList.add('sea-ready'),1650));
-    timers.push(setTimeout(()=>{body.classList.add('pig-ready');pig.tabIndex=0;},2850));
-    timers.push(setTimeout(showDesk,3850));
-    timers.push(setTimeout(finishIntro,4450));
-  }
-  byId('skip').onclick=()=>{finishIntro();greetAfterGesture();};
-  document.addEventListener('pointerdown',event=>{
-    if(!event.target.closest('#voice'))greetAfterGesture();
-  },{once:true});
+    timers.push(setTimeout(()=>{
+      byId('title').hidden=true;startWelcome();
+    },3100));
+  };
   addEventListener('resize',movePerch);
   writing.value=draft;
   writing.addEventListener('input',remember);
@@ -501,7 +523,7 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
       return;
     }
     const first=!started;started=true;bank.close();status();if(first)resetCountdown();remember();writing.focus({preventScroll:true});
-    if(first)say('prof','Round one. Type a single line and press Enter. The bank deals the lines to your poems.');
+
   }
   byId('bank-action').onclick=startWriting;
   byId('close-bank').onclick=()=>bank.close();
@@ -530,7 +552,7 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
     }
     return intakeOrder.pop();
   }
-  function animateDeposit(text){
+  function animateDeposit(text,duration){
     if(reduce)return;
     const from=writing.getBoundingClientRect(), to=pig.getBoundingClientRect();
     const slip=document.createElement('span');slip.className='deposit-slip';slip.textContent=text;
@@ -542,7 +564,7 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
       {transform:'translate(0,0) rotate(0) scale(1)',opacity:1},
       {transform:'translate('+dx*.49+'px,'+(dy*.53-45)+'px) rotate(-20deg) scale(.73)',opacity:1},
       {transform:'translate('+dx+'px,'+dy+'px) rotate(-36deg) scale(.08)',opacity:0}
-    ],{duration:680,easing:'cubic-bezier(.2,.55,.35,1)'});
+    ],{duration,easing:'cubic-bezier(.2,.55,.35,1)'});
     animation.onfinish=()=>slip.remove();animation.oncancel=()=>slip.remove();
   }
   function updateSeconds(){
@@ -558,17 +580,17 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
     if(!started||completed())return;
     const line=writing.value.replace(/\s*\n\s*/g,' ').trim();
     if(!line&&!expired){writing.focus();return;}
-    if(line){clearTimeout(echoTimer);readTyped(true);animateDeposit(line);}
-    spokenWords=[];
+    if(line)launches.push(line);
     poems[nextRecipient()].lines.push(line);
     dealt++;writing.value='';
-    if(completed()){poems.forEach(poem=>shuffle(poem.lines));bankRound();}
-    status();resetCountdown();remember();
     if(completed()){
-      announce(roundNo===3?'Nine poems banked. A sandbar lies ahead.':'Dawn. Read your poems or start the next round from Titles.');
-      pig.focus({preventScroll:true});
-      if(roundNo===3)beginDocking();
-      else say('prof','Round '+roundNo+' is complete. Click the perched pig for your poems. Open Titles for the next round.');
+      poems.forEach(poem=>shuffle(poem.lines));bankRound();
+      arrivalPending=launching||launches.length>0;
+    }
+    status();resetCountdown();remember();
+    if(line)sendNextSlip();
+    if(completed()){
+      if(!arrivalPending)completeArrival();
     }else{
       if(expired)announce(line?'Time: your unfinished line was banked.':'Time: the bank left a blank line.');
       if(!expired||document.activeElement===writing)writing.focus({preventScroll:true});
@@ -643,9 +665,9 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
     if(!completed()||roundNo>=3)return;
     bankRound();roundNo++;
     bank.close();if(viewing)hidePoems();
-    poems=poems.map(poem=>({title:poem.title,lines:[]}));dealt=0;current=0;started=true;intakeOrder=[];writing.value='';spokenWords=[];
+    poems=poems.map(poem=>({title:poem.title,lines:[]}));dealt=0;current=0;started=true;intakeOrder=[];writing.value='';
     status();resetCountdown();remember();writing.focus({preventScroll:true});
-    say('prof','Round '+roundNo+'. Your last three poems are stored. These are fresh pages.');
+    say('prof','Stow those three beneath the mizzen stay. New leaves to windward! Round '+roundNo+' is under way.');
   };
   byId('titles').onclick=openBank;
   lineTitles.onchange=remember;
@@ -666,7 +688,7 @@ dialog{max-width:min(430px,93vw);width:100%;padding:20px;background:#172d32;colo
     announce('Three new arrangements from the same banked lines.');
   };
   status();resetCountdown();
-  if(completed()&&roundNo===3&&!landed)setTimeout(beginDocking,reduce?0:4600);
+
 
   const canvas=byId('cove'), pen=canvas.getContext('2d');
   if(!pen)return;
