@@ -156,6 +156,63 @@ input[type=range]::-moz-range-thumb{width:9px;height:13px;background:#f3bdde;bor
 .audioFoot .audioArrows{margin-left:auto;display:flex;gap:9px}
 .audioOptions{position:absolute;z-index:17;right:12px;left:auto;bottom:42px}
 @media(prefers-reduced-motion:reduce){select:hover{animation:none}}
+#screen .board{isolation:isolate;position:absolute;inset:0;z-index:4;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 10%,#89724f32,transparent 65%),linear-gradient(180deg,#252321 0 70%,#171312 70%);border:0}
+#screen .board::before{content:"";position:absolute;inset:70% 0 0;background:repeating-linear-gradient(172deg,transparent 0 46px,#57423638 47px,transparent 49px);pointer-events:none}
+#screen .board.office{background:radial-gradient(ellipse at 48% 12%,#b57f4a35,transparent 70%),linear-gradient(#39302b 0 67%,#1d1512 67%);}
+#screen .board.office::after{content:"";position:absolute;inset:4% 5% 34%;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 12%,#80645022 12.2% 12.45%,transparent 12.7%),repeating-linear-gradient(0deg,transparent 0 31%,#80645033 31.4% 32.2%,transparent 32.8%);border:4px solid #805e4233;pointer-events:none}
+
+#propertyBoard .piece{position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:0;border:none!important;background:none!important;border-radius:3px;line-height:1;cursor:grab;touch-action:none;white-space:nowrap;color:inherit!important}
+#propertyBoard .piece:active{cursor:grabbing}
+#propertyBoard .piece .label{position:absolute;top:100%;left:50%;transform:translateX(-50%);font:11px system-ui,sans-serif;color:#fff0cb;background:#21170deb;border:1px solid #7b6044;border-radius:3px;padding:3px 5px;pointer-events:none;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+#propertyBoard .object{display:grid;justify-items:center;align-items:end;width:var(--size);height:var(--size);font-family:system-ui,sans-serif;font-size:calc(var(--size)*.83);text-shadow:0 4px 8px #000a}
+#propertyBoard .glyph{display:block;pointer-events:none}
+#propertyBoard .custom-image{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#propertyBoard .surface{width:calc(var(--size)*2.65);height:calc(var(--size)*.77);background:linear-gradient(115deg,#fff2,transparent 35%,#0006),var(--paint)!important;box-shadow:inset 0 1px 0 #fff4,0 8px 14px #0007;border-radius:0 0 5px 5px}
+#propertyBoard .surface::before{content:"";position:absolute;inset:0 -4% auto;height:11%;background:linear-gradient(#fff3,#0004),var(--paint);border-radius:3px 3px 0 0}
+#propertyBoard .surface.table{height:calc(var(--size)*.64);background:linear-gradient(90deg,var(--paint) 9%,transparent 9% 91%,var(--paint) 91%)!important}
+#propertyBoard .surface.table::before{height:18%}
+#propertyBoard .surface.case::after{content:"";position:absolute;left:6%;right:6%;top:-66%;height:66%;background:linear-gradient(117deg,#c3f9fa32,transparent 36%,#a2ceda21);border:1px solid #c9edde78;pointer-events:none}
+#propertyBoard .surface.tray{height:calc(var(--size)*.23)}
+#propertyBoard .candle{width:37%;height:71%;position:relative;border-radius:13% 13% 9% 9%;background:linear-gradient(90deg,#0004,transparent 35%,#fff5 68%,#0003),var(--paint);box-shadow:0 3px 6px #0008;pointer-events:none}
+#propertyBoard .candle::before{content:"";position:absolute;left:5%;right:5%;top:-4%;height:10%;border-radius:50%;background:var(--paint);box-shadow:inset 0 2px 2px #fff6}
+#propertyBoard .wick,#propertyBoard .match-tip{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:3px;height:8px;background:#36251e;border-radius:2px}
+#propertyBoard .flame{position:absolute;left:50%;bottom:100%;width:12px;height:22px;transform-origin:50% 100%;transform:translateX(-50%);border-radius:54% 46% 55% 50% / 74% 72% 29% 27%;background:radial-gradient(ellipse at 50% 78%,white 0 16%,#ffe79b 29%,#ffa53b 60%,#f16a26 85%);box-shadow:0 0 27px 7px #ff982a77;animation:propertyFlicker .17s alternate infinite;pointer-events:none}
+#propertyBoard .candle[data-lit=false] .flame,#propertyBoard .match[data-lit=false] .flame{display:none}
+#propertyBoard .matchbox{width:var(--size);height:calc(var(--size)*.57);border-radius:4px;display:grid;place-items:center;position:relative;background:linear-gradient(#aa432d,#7f2b20);border:2px solid #c98d56;color:#ffe2a5;font:bold 10px Georgia;letter-spacing:.1em}
+#propertyBoard .strike-strip{position:absolute;inset:auto 6% -2px;height:20%;border-radius:2px;background:repeating-linear-gradient(128deg,#4a3228 0 3px,#856351 3.5px 5px)}
+#propertyBoard .match{width:clamp(4px,calc(var(--size)*.09),9px);height:calc(var(--size)*.96);background:linear-gradient(90deg,#b67943,#f4c88e);position:relative;border-radius:2px;pointer-events:none}
+#propertyBoard .match-tip{background:#ad3b22;width:8px;height:10px;top:-3px}
+#propertyBoard .match .flame{width:9px;height:18px}
+#propertyBoard .smoke{position:absolute;z-index:9999;width:17px;height:14px;border-radius:50%;background:#d0c2b677;filter:blur(4px);pointer-events:none;animation:propertySmoke 1.25s ease-out both}
+
+
+#propertyPopup{z-index:16;width:min(385px,calc(100% - 24px))}
+#propertyPopup details{margin:6px 0;border:1px solid var(--line)}
+#propertyPopup summary{display:list-item}
+#propertyPopup .contents{padding:0 9px 9px;display:grid;gap:8px}
+#propertyPopup .row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#propertyPopup .catalogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:130px;overflow:auto}
+#propertyPopup .catalogue button,#propertyPopup .register button{text-align:left}
+#propertyPopup .register{display:grid;gap:4px;max-height:110px;overflow:auto}
+#propertyPopup .register span{display:block;font-size:11px;opacity:.75}
+#propertyPopup .muted{font-size:11px}
+#propertyBoard .piece:focus,#propertyBoard .piece:focus-visible{outline:none}
+#propertyBoard .piece:focus-visible{filter:brightness(1.25)}
+@keyframes propertyFlicker{to{transform:translateX(-50%) rotate(7deg) scale(.91,1.08)}}
+@keyframes propertySmoke{to{transform:translate(24px,-60px) scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){#propertyBoard .flame{animation:none}}
+
+#marbleStage{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#080b13;min-height:0}
+.marbleViewport{flex:1;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;background:#080b13}
+#marbleCanvas{display:block;width:0;height:0;cursor:crosshair;touch-action:none}
+#marbleStage:fullscreen{width:100%;height:100%;background:#080b13}
+#marbleStage:fullscreen .marbleControls{display:flex}
+.marbleControls{display:flex;justify-content:center;gap:clamp(8px,2.8vw,26px);flex-wrap:wrap;padding:2px 8px 4px;background:#161019;border-top:1px solid #4e3545}
+.viewer:fullscreen .marbleControls{display:none}
+.marbleControls{align-items:center;gap:3px 10px}.marbleControls label{display:flex;align-items:center;gap:5px;font-size:11px}
+.marbleControls select,.marbleControls input[type=color]{font-size:11px;min-width:0;padding:2px 4px}
+.marbleControls input[type=color]{width:26px;height:22px}.marbleControls input[type=range]{width:62px}
+.marbleControls input[type=checkbox]{margin:0}.marbleControls select{max-width:145px}
 </style>
 </head>
 <body>
@@ -168,6 +225,27 @@ input[type=range]::-moz-range-thumb{width:9px;height:13px;background:#f3bdde;bor
 <div class="stage" id="stage">
   <div class="screen" id="screen">
     <div class="media" id="media"></div><div class="shade"></div><div id="credits" class="credits"></div>
+    <div id="propertyBoard" class="board office" aria-label="Lost property room" hidden></div>
+    <section id="marbleStage" aria-label="Marble run" hidden>
+      <div id="marbleViewport" class="marbleViewport"><canvas id="marbleCanvas" width="960" height="560" tabindex="0" aria-label="Marble run, press Enter or click to drop a marble"></canvas></div>
+      <div class="marbleControls">
+<button class="word" id="marbleDrop">Drop</button><button class="word" id="marbleShower">Shower</button><button class="word" id="marbleClear">Clear</button>
+<label>Type <select id="marbleType"><option value="glass">Glass</option><option value="metal">Metal</option><option value="token">Lar token</option></select></label>
+<label id="marbleColourField">Colour <input id="marbleColour" type="color" value="#70dbff"></label>
+<label id="marbleTokenField" hidden>Token <select id="marbleToken"><option value="cycle">Cycle artwork</option></select></label>
+<label>Size <input id="marbleSize" type="range" min="5" max="20" value="10"></label>
+<label><input id="marbleAuto" type="checkbox"> Auto-drop</label>
+<label>Interval <input id="marbleInterval" type="range" min=".25" max="3" step=".25" value="1" title="Seconds between drops"></label>
+<label><input id="marbleImpactSound" type="checkbox"> Clinks</label>
+<label><input id="marbleWheelSound" type="checkbox"> Wheel sounds</label>
+<button class="word" id="marbleFullscreen">Fullscreen run</button>
+<label><input id="trackEdit" type="checkbox"> Edit track</label>
+<div id="trackTools" class="marbleControls" hidden>
+<label>Piece size <input id="trackSize" type="range" min="45" max="180" value="100" disabled></label>
+<button class="word" id="trackDuplicate" disabled>Duplicate</button><button class="word" id="trackRemove" disabled>Remove</button>
+<button class="word" id="trackWheel">Add wheel</button><button class="word" id="trackReset">Reset track</button></div>
+</div>
+    </section>
     <button class="curtain" type="button" id="curtain" aria-label="Lift curtains" hidden></button>
   </div>
   <div class="stageDeck" id="stageDeck" aria-hidden="true" hidden>
@@ -181,7 +259,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:13px;background:#f3bdde;bor
 
 <nav class="transport" aria-label="Preview controls">
 <button id="playAll">Play</button><button id="repeat" aria-pressed="false">Repeat</button>
-<span class="rightControls"><button id="surprise" aria-label="Send a theatre visitor">?</button><button id="curtainToggle" aria-pressed="false">Curtains</button><button id="usher">Send usher</button><button id="fullscreen">Fullscreen</button></span>
+<span class="rightControls"><button id="surprise" aria-label="Send a theatre visitor">?</button><button id="curtainToggle" aria-pressed="false">Curtains</button><button id="usher">Send usher</button><button id="fullscreen">Fullscreen</button><button id="marbleToggle" aria-pressed="false">Marble Run</button><button id="propertyToggle" aria-pressed="false">Lost Property</button></span>
 <button id="workMode" aria-pressed="false">Work mode</button></nav>
 </div>
 <section class="notepad" id="notepad" aria-label="Credits editor" hidden>
@@ -212,6 +290,29 @@ input[type=range]::-moz-range-thumb{width:9px;height:13px;background:#f3bdde;bor
 <div class="pair"><label class="field">Fade in (s)<input id="audioFadeIn" type="number" min="0" max="60" step=".1" value="0"></label><label class="field">Fade out (s)<input id="audioFadeOut" type="number" min="0" max="60" step=".1" value="0"></label></div>
 <label class="field">Opening track<select id="openingTrack"></select></label><label class="field">Closing track<select id="closingTrack"></select></label>
 </div></section>
+<section class="settingsPopup" id="propertyPopup" aria-labelledby="propertyTitle" hidden>
+<div class="windowHead"><h2 id="propertyTitle">Lost Property</h2><span><button class="word" id="propertyExit">Exit room</button> <button class="word" id="propertyClose">Close</button></span></div>
+<div class="row" aria-label="Rooms"><button class="word" data-room="office" aria-pressed="true">Office</button><button class="word" data-room="museum" aria-pressed="false">Museum</button><button class="word" id="labels" aria-pressed="false">Show labels</button></div>
+<div class="row"><button class="word" id="export">Save rooms</button><button class="word" id="import">Open rooms</button><input type="file" id="projectFile" accept=".json,application/json" hidden></div>
+
+<details open><summary>Object cupboard</summary><div class="contents">
+<label class="field">Category<select id="category"></select></label>
+<div id="catalogue" class="catalogue"></div>
+<div class="row"><button class="word" id="addImage">Add image</button><input type="file" id="imageFile" accept="image/*" hidden></div>
+</div></details>
+<details open><summary>Object label</summary><div class="contents">
+
+<div id="inspector" hidden class="contents" style="padding:0">
+<label class="field">Name<input id="itemName" maxlength="90"></label>
+<div class="pair"><label class="field">Size <input id="itemSize" type="range" min="24" max="165"></label><label id="paintField" class="field">Colour<input id="itemPaint" type="color"></label></div>
+<label class="field">Found at<input id="itemPlace" maxlength="150"></label>
+<label class="field">Story or clue<textarea id="itemStory"></textarea></label>
+<div class="row"><button id="duplicate" class="word">Duplicate</button><button id="transfer" class="word">Send to museum</button><button id="snuff" class="word" hidden>Extinguish</button><button id="remove" class="word">Remove</button></div>
+</div></div></details>
+<details><summary>Lost property register</summary><div class="contents"><div id="register" class="register"></div></div></details>
+
+<div id="propertyError" role="alert" hidden></div>
+</section>
 </section>
 <aside id="studioAside" aria-label="Studio menus"><div class="sideGrip">Work mode</div>
 <details open>
@@ -640,6 +741,7 @@ function startPlayback(kinds) {
   if (lead) sections.unshift({duration:lead,houseLead:true});
   stage.style.setProperty('--house-level',house && !lead ? '.25' : '1');
   if (activeRun) cancelAnimationFrame(activeRun.frame);
+  document.dispatchEvent(new Event('larcreditor:play'));
   const run = {sections,kinds,elapsed:0,last:performance.now(),paused:false,frame:0};
   activeRun = run;
   setCurtain(false);
@@ -1128,6 +1230,959 @@ document.addEventListener('wheel',event => {
   select.dispatchEvent(new Event('input',{bubbles:true}));
   select.dispatchEvent(new Event('change',{bubbles:true}));
 },{passive:false});
+</script>
+<script>
+(() => {
+
+'use strict';
+const $ = id => document.getElementById(id);
+const board = $('propertyBoard'), popup = $('propertyPopup'), toggle = $('propertyToggle');
+function showError(message) {
+  const alert = $('propertyError');
+  alert.textContent = message;
+  alert.hidden = false;
+}
+const groups = {
+  'Found belongings': [['key','🗝️','Brass key'],['umbrella','🌂','Umbrella'],['glasses','👓','Spectacles'],['watch','⌚','Wristwatch'],['purse','👛','Coin purse'],['bag','👜','Handbag'],['scarf','🧣','Scarf'],['glove','🧤','Gloves'],['hat','🎩','Top hat'],['camera','📷','Camera']],
+  'Glass and tableware': [['wine','🍷','Wine glass'],['cocktail','🍸','Cocktail glass'],['tumbler','🥃','Tumbler'],['flute','🥂','Champagne flutes'],['cup','☕','Cup and saucer'],['teapot','🫖','Teapot'],['jar','🫙','Glass jar'],['bottle','🍾','Bottle'],['jug','🏺','Earthenware vessel'],['bowl','🥣','Bowl']],
+  'Lighting': [['candle','🕯️','Pillar candle',70,'#d6a06b'],['matchbox','▰','Matchbox',77],['match','╵','Match',40],['lantern','🏮','Lantern'],['lamp','💡','Light bulb']],
+  'Letters and curiosities': [['letter','✉️','Letter'],['ticket','🎟️','Ticket stub'],['book','📕','Red notebook'],['scroll','📜','Scroll'],['compass','🧭','Compass'],['bell','🔔','Bell'],['mirror','🪞','Mirror'],['clock','🕰️','Mantel clock'],['frame','🖼️','Picture frame'],['thread','🧵','Spool of thread']],
+  'Natural history': [['shell','🐚','Seashell'],['rock','🪨','Stone'],['crystal','💎','Crystal'],['feather','🪶','Feather'],['flower','🌷','Tulip'],['plant','🪴','Potted plant'],['leaf','🍂','Dried leaves'],['fossil','🦴','Bone'],['mushroom','🍄','Mushroom']],
+  'Toys and instruments': [['bear','🧸','Teddy bear'],['chess','♟️','Chess piece'],['dice','🎲','Dice'],['violin','🎻','Violin'],['trumpet','🎺','Trumpet'],['ball','⚾','Baseball'],['kite','🪁','Kite'],['train','🚂','Toy engine']],
+  'Display furniture': [['plinth','▉','Plinth',88,'#9a8065'],['table','▤','Display table',110,'#755240'],['case','▣','Glass display case',85,'#826948'],['tray','▬','Low stand',69,'#846044']]
+};
+const catalog = Object.fromEntries(Object.values(groups).flat().map(([kind,glyph,name,size=63,colour='']) => [kind,{glyph,name,size,colour}]));
+const furniture = new Set(['plinth','table','case','tray']);
+const makeId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+function newItem(kind,x,y,extra={}) {
+  const def = catalog[kind] || {name:'Photograph',size:78,colour:''};
+  return {id:makeId(),kind,x,y,name:def.name,size:def.size,colour:def.colour,place:'',story:'',...extra};
+}
+function initialRooms() {
+  const counter = newItem('table',.50,.86,{size:151,name:'Sorting table'});
+  const stand = newItem('plinth',.24,.84);
+  const glass = newItem('case',.73,.85);
+  return {
+    office:[counter,newItem('key',.33,.66,{on:counter.id,offset:-.30,place:'Last train, carriage three',story:'Found inside an unaddressed envelope. Who was the envelope meant for?'}),newItem('letter',.54,.66,{on:counter.id,offset:.08,place:'Under the station clock',story:'“Please return it before the last train.” The signature has worn away.'}),newItem('matchbox',.78,.86),newItem('match',.9,.84),newItem('candle',.16,.84,{colour:'#e3c48e'})],
+    museum:[stand,glass,newItem('shell',.24,.63,{on:stand.id,offset:0,name:'Shell from a coat pocket',place:'Left on the pier',story:'A faint pencil mark inside the shell reads “Room 4”.'}),newItem('wine',.73,.62,{on:glass.id,offset:0}),newItem('matchbox',.43,.89),newItem('match',.53,.89),newItem('candle',.86,.88,{colour:'#a33341'}),newItem('candle',.94,.88,{colour:'#e4cba4',size:56})]
+  };
+}
+const storageKey = 'lost-property-office-01';
+let rooms = initialRooms(), room = 'office', selected = null, labels = false, drag = null;
+const flames = new Map(), nodes = new Map();
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey));
+  if (stored && validateRooms(stored)) rooms = stored;
+} catch {}
+const roomItems = () => rooms[room];
+const itemById = id => roomItems().find(item => item.id === id);
+const size = item => item.size * Math.min(1,Math.max(.55,board.clientWidth/660));
+const surfaceHeight = item => size(item)*({table:.64,plinth:.77,case:.77,tray:.23}[item.kind] || 0);
+const clamp = (val,min,max) => Math.min(max,Math.max(min,val));
+function point(item) {
+  const base = item.on && itemById(item.on);
+  if (base && furniture.has(base.kind)) {
+    return {x:base.x*board.clientWidth+(item.offset || 0)*size(base)*2.65,y:base.y*board.clientHeight-surfaceHeight(base)};
+  }
+  return {x:item.x*board.clientWidth,y:item.y*board.clientHeight};
+}
+let saveTimer;
+function persist() {
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(() => {
+    try { localStorage.setItem(storageKey,JSON.stringify(rooms)); }
+    catch { showError('Could not autosave the rooms.'); }
+  },120);
+}
+function validateRooms(value) {
+  return ['office','museum'].every(key => Array.isArray(value[key]) && value[key].length <= 600 &&
+    value[key].every(it => it && typeof it.id === 'string' && (Object.hasOwn(catalog,it.kind) || it.kind === 'image') &&
+      Number.isFinite(it.x) && Number.isFinite(it.y) && Number.isFinite(it.size) && it.size >= 24 && it.size <= 165 &&
+      typeof it.name === 'string' && typeof it.place === 'string' && typeof it.story === 'string' &&
+      (!it.colour || /^#[0-9a-f]{6}$/i.test(it.colour)) &&
+      (it.kind !== 'image' || /^data:image\/[a-z0-9.+-]+[;,]/i.test(it.image || ''))));
+}
+function flameMarkup(item) {
+  const body = document.createElement('span');
+  body.className = item.kind;
+  body.dataset.lit = String(flames.has(item.id));
+  const tip = document.createElement('span');
+  tip.className = item.kind === 'candle' ? 'wick' : 'match-tip';
+  const flame = document.createElement('span');
+  flame.className = 'flame';
+  tip.append(flame);
+  body.append(tip);
+  return body;
+}
+function buildPiece(item) {
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.dataset.id = item.id;
+  node.className = 'piece '+(furniture.has(item.kind) ? 'surface '+item.kind : 'object');
+  if (item.kind === 'candle' || item.kind === 'match') node.append(flameMarkup(item));
+  else if (item.kind === 'matchbox') {
+    const box = document.createElement('span');
+    box.className = 'matchbox';
+    box.textContent = 'MATCHES';
+    const strip = document.createElement('span');
+    strip.className = 'strike-strip';
+    box.append(strip);
+    node.append(box);
+  } else if (item.kind === 'image') {
+    const image = document.createElement('img');
+    image.className = 'custom-image';
+    image.src = item.image;
+    image.alt = '';
+    image.draggable = false;
+    node.append(image);
+  } else if (!furniture.has(item.kind)) {
+    const glyph = document.createElement('span');
+    glyph.className = 'glyph';
+    glyph.textContent = catalog[item.kind].glyph;
+    node.append(glyph);
+  }
+  const label = document.createElement('span');
+  label.className = 'label';
+  node.append(label);
+  return node;
+}
+function drawPositions() {
+  for (const [i,item] of roomItems().entries()) {
+    const node = nodes.get(item.id);
+    if (!node) continue;
+    const coords = point(item);
+    node.style.left = coords.x+'px';
+    node.style.top = coords.y+'px';
+    node.style.setProperty('--size',size(item)+'px');
+    if (item.colour) node.style.setProperty('--paint',item.colour);
+    node.style.zIndex = drag?.id === item.id ? 2000 : furniture.has(item.kind) ? 1 : 3+i;
+    node.title = item.name+(item.place ? ' · '+item.place : '');
+    node.setAttribute('aria-label',item.name);
+    const label = node.querySelector('.label');
+    label.hidden = !labels;
+    label.textContent = item.name;
+  }
+}
+function renderRoom() {
+  nodes.clear();
+  board.replaceChildren();
+  board.classList.toggle('office',room === 'office');
+  for (const tab of popup.querySelectorAll('[data-room]')) tab.setAttribute('aria-pressed',String(tab.dataset.room === room));
+  for (const item of roomItems()) {
+    const node = buildPiece(item);
+    nodes.set(item.id,node);
+    board.append(node);
+  }
+  drawPositions();
+  renderInspector();
+  renderRegister();
+}
+function renderInspector() {
+  const item = itemById(selected);
+  $('inspector').hidden = !item;
+  if (!item) return;
+  $('itemName').value = item.name;
+  $('itemSize').value = item.size;
+  $('itemPlace').value = item.place;
+  $('itemStory').value = item.story;
+  $('paintField').hidden = !item.colour;
+  if (item.colour) $('itemPaint').value = item.colour;
+  $('snuff').hidden = !flames.has(item.id);
+  $('transfer').textContent = room === 'office' ? 'Send to museum' : 'Return to office';
+}
+function renderRegister() {
+  const register = $('register');
+  register.replaceChildren();
+  for (const item of roomItems()) {
+    if (furniture.has(item.kind)) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = item.name;
+    if (item.place) {
+      const place = document.createElement('span');
+      place.textContent = item.place;
+      button.append(place);
+    }
+    button.setAttribute('aria-pressed',String(selected === item.id));
+    button.onclick = () => select(item.id);
+    register.append(button);
+  }
+}
+function select(id) {
+  selected = id;
+  drawPositions();
+  renderInspector();
+  renderRegister();
+}
+function add(kind,extra={}) {
+  const drift = (roomItems().length%7)*.035;
+  const item = newItem(kind,.39+drift,.52+drift,extra);
+  roomItems().push(item);
+  selected = item.id;
+  renderRoom();
+  persist();
+}
+for (const category of Object.keys(groups)) $('category').add(new Option(category,category));
+function showCatalogue() {
+  $('catalogue').replaceChildren();
+  for (const [kind,glyph,name] of groups[$('category').value]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = glyph+' '+name;
+    button.onclick = () => add(kind);
+    $('catalogue').append(button);
+  }
+}
+$('category').onchange = showCatalogue;
+showCatalogue();
+
+for (const [id,field] of [['itemName','name'],['itemPlace','place'],['itemStory','story'],['itemSize','size'],['itemPaint','colour']]) {
+  $(id).oninput = event => {
+    const item = itemById(selected);
+    if (!item) return;
+    item[field] = field === 'size' ? Number(event.target.value) : event.target.value;
+    drawPositions();
+    if (field === 'name' || field === 'place') renderRegister();
+    persist();
+  };
+}
+function releaseAttachments(item) {
+  for (const child of roomItems().filter(entry => entry.on === item.id)) {
+    const coords = point(child);
+    child.x = coords.x/board.clientWidth;
+    child.y = coords.y/board.clientHeight;
+    delete child.on;
+  }
+}
+$('duplicate').onclick = () => {
+  const item = itemById(selected);
+  if (!item) return;
+  const {x,y} = point(item);
+  const copy = {...item,id:makeId(),x:clamp(x/board.clientWidth+.06,.06,.94),y:clamp(y/board.clientHeight+.07,.18,.95)};
+  delete copy.on;
+  roomItems().push(copy);
+  selected = copy.id;
+  renderRoom();
+  persist();
+};
+function removeOrTransfer(move) {
+  const item = itemById(selected);
+  if (!item) return;
+  releaseAttachments(item);
+  extinguish(item,false);
+  const coords = point(item);
+  item.x = coords.x/board.clientWidth;
+  item.y = coords.y/board.clientHeight;
+  delete item.on;
+  rooms[room] = roomItems().filter(entry => entry !== item);
+  if (move) {
+    const destination = room === 'office' ? 'museum' : 'office';
+    rooms[destination].push(item);
+  }
+  selected = null;
+  renderRoom();
+  persist();
+}
+$('remove').onclick = () => removeOrTransfer(false);
+$('transfer').onclick = () => removeOrTransfer(true);
+for (const tab of popup.querySelectorAll('[data-room]')) tab.onclick = () => {
+  if (room === tab.dataset.room || drag) return;
+  room = tab.dataset.room;
+  selected = null;
+  renderRoom();
+};
+$('labels').onclick = () => {
+  labels = !labels;
+  $('labels').setAttribute('aria-pressed',String(labels));
+  $('labels').textContent = labels ? 'Hide labels' : 'Show labels';
+  drawPositions();
+};
+
+function wick(item) {
+  const node = nodes.get(item.id)?.querySelector(item.kind === 'match' ? '.match-tip' : '.wick');
+  if (!node) return null;
+  const b = node.getBoundingClientRect(), frame = board.getBoundingClientRect();
+  return {x:b.left+b.width/2-frame.left,y:b.top+3-frame.top};
+}
+function light(item) {
+  if (flames.has(item.id)) return;
+  const timer = item.kind === 'match' ? setTimeout(() => extinguish(item),8200) : null;
+  flames.set(item.id,timer);
+  const node = nodes.get(item.id)?.querySelector('.'+item.kind);
+  if (node) node.dataset.lit = 'true';
+  if (selected === item.id) $('snuff').hidden = false;
+}
+function extinguish(item,visible=true) {
+  if (!item || !flames.has(item.id)) return;
+  clearTimeout(flames.get(item.id));
+  flames.delete(item.id);
+  const node = nodes.get(item.id)?.querySelector('.'+item.kind);
+  if (node) node.dataset.lit = 'false';
+  if (selected === item.id) $('snuff').hidden = true;
+  const tip = visible && node && wick(item);
+  if (tip) {
+    for (let i=0;i<4;i++) {
+      const wisp = document.createElement('i');
+      wisp.className = 'smoke';
+      wisp.style.left = (tip.x-7+i*3)+'px';
+      wisp.style.top = (tip.y-8)+'px';
+      wisp.style.animationDelay = i*85+'ms';
+      board.append(wisp);
+      wisp.addEventListener('animationend',() => wisp.remove(),{once:true});
+    }
+  }
+}
+$('snuff').onclick = () => extinguish(itemById(selected));
+function strikerNear(tip) {
+  const frame = board.getBoundingClientRect();
+  return roomItems().some(item => {
+    if (item.kind !== 'matchbox') return false;
+    const strip = nodes.get(item.id)?.querySelector('.strike-strip')?.getBoundingClientRect();
+    return strip && tip.x >= strip.left-frame.left-5 && tip.x <= strip.right-frame.left+5 &&
+      tip.y >= strip.top-frame.top-8 && tip.y <= strip.bottom-frame.top+8;
+  });
+}
+function transferFlame(moving) {
+  if (moving.kind !== 'match' && moving.kind !== 'candle') return;
+  const source = wick(moving);
+  if (!source) return;
+  for (const candle of roomItems()) {
+    if (candle.kind !== 'candle' || candle.id === moving.id) continue;
+    const target = wick(candle);
+    if (!target || Math.abs(source.x-target.x)>14 || Math.abs(source.y-target.y)>22) continue;
+    if (flames.has(moving.id) && !flames.has(candle.id)) light(candle);
+    else if (moving.kind === 'candle' && !flames.has(moving.id) && flames.has(candle.id)) light(moving);
+  }
+}
+function moveTo(item,x,y) {
+  delete item.on;
+  const margin = furniture.has(item.kind) ? Math.min(board.clientWidth*.46,size(item)*1.36) : size(item)*.45;
+  item.x = clamp(x,margin,board.clientWidth-margin)/board.clientWidth;
+  item.y = clamp(y,size(item)+8,board.clientHeight-14)/board.clientHeight;
+  drawPositions();
+}
+function snap(item) {
+  if (furniture.has(item.kind) || item.kind === 'match') return;
+  const coords = point(item);
+  let closest = null, distance = 30;
+  for (const entry of roomItems()) {
+    if (!furniture.has(entry.kind)) continue;
+    const p = point(entry), top = p.y-surfaceHeight(entry);
+    const difference = Math.abs(coords.y-top);
+    if (difference < distance && Math.abs(coords.x-p.x)<size(entry)*1.36) {
+      closest = entry;
+      distance = difference;
+    }
+  }
+  if (!closest) return;
+  item.on = closest.id;
+  item.offset = clamp((coords.x-point(closest).x)/(size(closest)*2.65),-.45,.45);
+}
+board.onpointerdown = event => {
+  if (event.button !== 0 || drag) return;
+  const node = event.target.closest('.piece');
+  if (!node) { select(null); return; }
+  const item = itemById(node.dataset.id);
+  if (!item) return;
+  const p = point(item);
+  const frame = board.getBoundingClientRect();
+  drag = {id:item.id,pointer:event.pointerId,dx:event.clientX-frame.left-p.x,dy:event.clientY-frame.top-p.y,
+    startX:event.clientX,startY:event.clientY,lastX:event.clientX,lastTip:wick(item),travel:0,lastSign:0,turns:0,
+    shakeTime:0,moved:false};
+  select(item.id);
+  node.focus({preventScroll:true});
+  board.setPointerCapture(event.pointerId);
+};
+board.onpointermove = event => {
+  if (!drag || event.pointerId !== drag.pointer) return;
+  const item = itemById(drag.id);
+  if (!item) return;
+  if (!drag.moved && Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<4) return;
+  drag.moved = true;
+  const frame = board.getBoundingClientRect();
+  moveTo(item,event.clientX-frame.left-drag.dx,event.clientY-frame.top-drag.dy);
+  if (item.kind === 'match') {
+    const tip = wick(item);
+    const previous = drag.lastTip;
+    const dx = tip && previous ? tip.x-previous.x : 0;
+    if (!flames.has(item.id) && !drag.used && tip && previous && Math.abs(dx)>1) {
+      const samples = Math.min(80,Math.ceil(Math.hypot(dx,tip.y-previous.y)/4));
+      for (let i=1;i<=samples;i++) {
+        const t=i/samples;
+        if (strikerNear({x:previous.x+dx*t,y:previous.y+(tip.y-previous.y)*t})) drag.travel += Math.abs(dx)/samples;
+      }
+      if (drag.travel >= 10) { light(item); drag.used = true; }
+    } else if (flames.has(item.id) && Math.abs(dx)>5) {
+      const now = performance.now();
+      const sign = Math.sign(dx);
+      if (now-drag.shakeTime>360) drag.turns=0;
+      if (drag.lastSign && drag.lastSign!==sign) { drag.turns++; drag.shakeTime=now; }
+      drag.lastSign=sign;
+      if (drag.turns>=3) { extinguish(item); drag.used=true; }
+    }
+    drag.lastTip=tip;
+  }
+  transferFlame(item);
+};
+function endDrag(event) {
+  if (!drag || event.pointerId !== drag.pointer) return;
+  const item = itemById(drag.id);
+  const moved = drag.moved;
+  drag = null;
+  if (item && moved) {
+    snap(item);
+    drawPositions();
+    transferFlame(item);
+    persist();
+  } else drawPositions();
+}
+board.onpointerup = board.onpointercancel = board.onlostpointercapture = endDrag;
+board.ondblclick = event => extinguish(itemById(event.target.closest('.piece')?.dataset.id));
+board.onkeydown = event => {
+  const item = itemById(event.target.closest('.piece')?.dataset.id);
+  if (!item) return;
+  const direction = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+  if (direction) {
+    event.preventDefault();
+    const p = point(item), step = event.shiftKey ? 18 : 5;
+    moveTo(item,p.x+direction[0]*step,p.y+direction[1]*step);
+    transferFlame(item);
+    persist();
+  } else if (event.key.toLowerCase() === 'l' && item.kind === 'match') {
+    if (strikerNear(wick(item))) light(item);
+  } else if (event.key.toLowerCase() === 'x') extinguish(item);
+};
+board.onclick = event => {
+  if (event.detail === 0) select(event.target.closest('.piece')?.dataset.id || null);
+};
+new ResizeObserver(drawPositions).observe(board);
+
+$('addImage').onclick = () => $('imageFile').click();
+$('imageFile').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1,640/Math.max(bitmap.width,bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(bitmap.width*scale));
+    canvas.height = Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+    bitmap.close();
+    add('image',{name:file.name.replace(/\.[^.]+$/,''),image:canvas.toDataURL('image/webp',.87)});
+  } catch { showError('Could not open that image.'); }
+};
+$('export').onclick = () => {
+  const blob = new Blob([JSON.stringify(rooms,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'Lost_Property_Rooms.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+$('import').onclick = () => $('projectFile').click();
+$('projectFile').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !validateRooms(data)) throw Error('Invalid rooms');
+    for (const timer of flames.values()) clearTimeout(timer);
+    flames.clear();
+    rooms = data;
+    selected = null;
+    renderRoom();
+    persist();
+  } catch { showError('Could not open these rooms. Choose a Lost Property Rooms JSON file.'); }
+};
+renderRoom();
+makeGrabbable(popup,popup.querySelector('.windowHead'),$('viewer'));
+function setOpen(open) {
+  board.hidden = popup.hidden = !open;
+  toggle.setAttribute('aria-pressed',String(open));
+  $('propertyError').hidden = true;
+  if (open) renderRoom();
+}
+toggle.onclick = () => {
+  if (board.hidden) {
+    if (activeRun) stopPlayback();
+    closePad();
+    document.dispatchEvent(new Event('larcreditor:property'));
+    setCurtain(false);
+    setOpen(true);
+  } else popup.hidden = !popup.hidden;
+};
+$('propertyClose').onclick = () => { popup.hidden=true; toggle.focus(); };
+$('propertyExit').onclick = () => { setOpen(false); toggle.focus(); };
+for (const name of ['larcreditor:play','larcreditor:marbles']) {
+  document.addEventListener(name,() => { if (!board.hidden) setOpen(false); });
+}
+
+})();
+</script>
+<script>
+(() => {
+  const panel=byId('marbleStage'), button=byId('marbleToggle'), canvas=byId('marbleCanvas');
+  const ctx=canvas.getContext('2d');
+  const width=960,height=560;
+  const viewport=byId('marbleViewport');
+  function fitCanvas() {
+    const scale=Math.min(viewport.clientWidth/width,viewport.clientHeight/height);
+    canvas.style.width=width*scale+'px';
+    canvas.style.height=height*scale+'px';
+  }
+  const marbleResize=new ResizeObserver(fitCanvas);
+  marbleResize.observe(viewport);
+  byId('marbleFullscreen').onclick=async()=>{
+    try {
+      if (document.fullscreenElement===panel) await document.exitFullscreen();
+      else await panel.requestFullscreen();
+    } catch {}
+  };
+  document.addEventListener('fullscreenchange',()=>{
+    byId('marbleFullscreen').textContent=document.fullscreenElement===panel ? 'Exit fullscreen' : 'Fullscreen run';
+    fitCanvas();
+  });
+  const artwork=["Artwork/LMAC-ArquaneTheQuietTeenPoet.jpg", "Artwork/LMAC-AstropopEffect.jpg", "Artwork/LMAC-AtGulliversMuseumOfAbstractArt.jpg", "Artwork/LMAC-AylaDream.jpg", "Artwork/LMAC-BarthesDilnsby.jpg", "Artwork/LMAC-BeautifulConversations.jpg", "Artwork/LMAC-BeBopASaurus.jpg", "Artwork/LMAC-Blondie.jpg", "Artwork/LMAC-BumblebeeVsOptimusPrime.jpg", "Artwork/LMAC-ButSiddharthaWasLookingBeyondThePresent.jpg", "Artwork/LMAC-BuzzardZilla.jpg", "Artwork/LMAC-CallTheArtWorldAndInformThemOfThisArt.jpg", "Artwork/LMAC-CanyonCross.jpg", "Artwork/LMAC-CasparFreidric1800.jpg", "Artwork/LMAC-Contentment.jpg", "Artwork/LMAC-CrusoesBadger.jpg", "Artwork/LMAC-CrusoesWizard.jpg", "Artwork/LMAC-DarkHorsewoman.jpg", "Artwork/LMAC-DesertCivilizationDance.jpg", "Artwork/LMAC-DiamondMineLakeshore.jpg", "Artwork/LMAC-DinosaurSpirit.jpg", "Artwork/LMAC-DinosourFossil.jpg", "Artwork/LMAC-DreamingWoman.jpg", "Artwork/LMAC-EvilCabins.jpg", "Artwork/LMAC-Gooseland.jpg", "Artwork/LMAC-HelloThereEve.jpg", "Artwork/LMAC-HistoryBook.jpg", "Artwork/LMAC-HolidaySnapOfMyMerman.jpg", "Artwork/LMAC-HowYouReallyFeltAtTheTime.jpg", "Artwork/LMAC-Hulot.jpg", "Artwork/LMAC-IcarusIcarus.jpg", "Artwork/LMAC-IDon'tTrustLaoTsuNoMore.jpg", "Artwork/LMAC-IndianaJonesJr.jpg", "Artwork/LMAC-IndianaJr.jpg", "Artwork/LMAC-InThunder.jpg", "Artwork/LMAC-JoseKandontske.jpg", "Artwork/LMAC-Journey'sJourney.jpg", "Artwork/LMAC-LarkaVayYourHairdresser.jpg", "Artwork/LMAC-LenoresHappyDay.jpg", "Artwork/LMAC-LordStitchToothe.jpg", "Artwork/LMAC-MarmouxltTheTrainedFrenchThing.jpg", "Artwork/LMAC-MobySquid.jpg", "Artwork/LMAC-MysticValley.jpg", "Artwork/LMAC-NewNewCanadianArt.jpg", "Artwork/LMAC-PinballChing.jpg", "Artwork/LMAC-PlacesThatHaveBeen.jpg", "Artwork/LMAC-Respect.jpg", "Artwork/LMAC-RobinsonLand.jpg", "Artwork/LMAC-RoncesvallesJazzRacket.jpg", "Artwork/LMAC-SacredSanctuary.jpg", "Artwork/LMAC-SandpiperFlats.jpg", "Artwork/LMAC-TheApproachingSeaDragon.jpg", "Artwork/LMAC-TheBirdEmpress.jpg", "Artwork/LMAC-TheCarnivalGhostsVacation.jpg", "Artwork/LMAC-TheCavemansTV.jpg", "Artwork/LMAC-TheDreamOfSleep.jpg", "Artwork/LMAC-TheElectricFox.jpg", "Artwork/LMAC-TheEmbarrasingAirportIncident.jpg", "Artwork/LMAC-TheGoyaOfMay.jpg", "Artwork/LMAC-TheHoneyBee.jpg", "Artwork/LMAC-TheMonkey'sLunch.jpg", "Artwork/LMAC-TheMustardSeedPrincipleAlien.jpg", "Artwork/LMAC-TheSeaGoat.jpg", "Artwork/LMAC-TheSlap.jpg", "Artwork/LMAC-TheSupposedToBeUnpretentiousSage.jpg", "Artwork/LMAC-TheWeepyMakeupSaleslady.jpg", "Artwork/LMAC-TimeFreeScape.jpg", "Artwork/LMAC-ToTheCaveOfSomethingSpecific.jpg", "Artwork/LMAC-TumbleWeet.jpg", "Artwork/LMAC-VantageShift.jpg", "Artwork/LMAC-WatershipNow.jpg", "Artwork/LMAC-WhySilenceIsGolden.jpg"];
+  const tokenPicker=byId('marbleToken');
+  const tokenImages=new Map();
+  for (const [i,path] of artwork.entries()) {
+    const title=path.replace(/^.*LMAC-/,'').replace(/\.jpg$/i,'').replace(/([a-z])([A-Z])/g,'$1 $2');
+    tokenPicker.add(new Option(String(i+1).padStart(2,'0')+' · '+title,String(i)));
+  }
+  function getTokenImage(index) {
+    if (!tokenImages.has(index)) {
+      const image=new Image();
+      image.src='https://raw.githubusercontent.com/LMAC-cloud/thelarrylarrylarrygallery/main/'+artwork[index].split('/').map(encodeURIComponent).join('/');
+      tokenImages.set(index,image);
+    }
+    return tokenImages.get(index);
+  }
+  const launch=[136,478,816];
+  const initialRails=[
+    [55,28,55,508],[905,28,905,508],[55,508,166,544],[166,544,794,544],[794,544,905,508],
+    [66,77,308,130],[383,124,600,75],[674,92,863,136],
+    [294,163,133,221],[597,144,418,198],[659,178,833,228],
+    [70,246,359,300],[408,254,552,286],[890,270,631,322],
+    [85,336,225,368],[556,338,325,386],[694,347,866,383],
+    [233,411,436,449],[745,400,510,452],
+    [88,440,197,472],[875,443,768,479]
+  ];
+  const initialPegs=[[355,139,13],[627,131,12],[283,221,13],[401,227,11],[530,220,12],[632,239,12],[782,231,11],
+    [375,333,12],[590,338,12],[276,386,11],[466,415,13],[611,426,10],[480,483,16]];
+  const makeWheel=(x,y,r)=>[x,y,r,0,.28,Array(6).fill(null)];
+  let rails,pegs,wheels;
+  let marbles=[],nextColour=0,frame=0,last=0,carry=0,selectedPiece=null,trackDrag=null;
+  let nextAuto=0,audio=null,lastImpact=0;
+  function enableAudio() {
+    const Context=window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    if (!audio) audio=new Context();
+    if (audio.state==='suspended') audio.resume().catch(()=>{});
+  }
+  for (const id of ['marbleImpactSound','marbleWheelSound']) {
+    byId(id).onchange=event=>{if(event.target.checked)enableAudio();};
+  }
+  function sound(kind,ball) {
+    const wheel=kind==='catch' || kind==='release';
+    if (!byId(wheel ? 'marbleWheelSound' : 'marbleImpactSound').checked || audio?.state!=='running') return;
+    const time=audio.currentTime;
+    if (!wheel && time-lastImpact<.055) return;
+    if (!wheel) lastImpact=time;
+    const pitch=kind==='catch' ? 420 : kind==='release' ? 600 : kind==='drop' ? 315 : ball.type==='metal' ? 1120 : 690;
+    const length=wheel ? .16 : .09;
+    const gain=audio.createGain();
+    gain.gain.setValueAtTime(wheel ? .075 : .046,time);
+    gain.gain.exponentialRampToValueAtTime(.001,time+length);
+    gain.connect(audio.destination);
+    for (const multiplier of [1,wheel ? 1.5 : 2.16]) {
+      const tone=audio.createOscillator();
+      tone.type=wheel ? 'triangle' : 'sine';
+      tone.frequency.setValueAtTime(pitch*multiplier,time);
+      tone.frequency.exponentialRampToValueAtTime(pitch*multiplier*.88,time+length);
+      tone.connect(gain);
+      tone.start(time);tone.stop(time+length);
+    }
+  }
+  function resetTrack() {
+    for (const ball of marbles) ball.caught=null;
+    rails=initialRails.map(piece=>piece.slice());
+    pegs=initialPegs.map(piece=>piece.slice());
+    wheels=[makeWheel(356,157,37),makeWheel(634,354,39)];
+    pickPiece(null);
+  }
+
+  function collide(ball,x,y,limit,bounce) {
+    const dx=ball.x-x,dy=ball.y-y;
+    const distance=Math.hypot(dx,dy);
+    if (distance>=limit) return;
+    const nx=distance ? dx/distance : 0;
+    const ny=distance ? dy/distance : -1;
+    const push=limit-distance+.015;
+    ball.x+=nx*push;
+    ball.y+=ny*push;
+    const into=ball.vx*nx+ball.vy*ny;
+    if (into>=0) return;
+    if (into< -95) sound('impact',ball);
+    ball.vx-=(1+bounce)*into*nx;
+    ball.vy-=(1+bounce)*into*ny;
+    ball.vx*=.998;
+  }
+
+  function update(dt) {
+    spinWheels(dt);
+    for (const ball of marbles) {
+      if (ball.caught) continue;
+      ball.vy+=630*dt;
+      ball.vx*=.999;
+      ball.x+=ball.vx*dt;
+      ball.y+=ball.vy*dt;
+      for (const [x1,y1,x2,y2] of rails) {
+        const dx=x2-x1,dy=y2-y1;
+        const along=Math.max(0,Math.min(1,((ball.x-x1)*dx+(ball.y-y1)*dy)/(dx*dx+dy*dy)));
+        collide(ball,x1+along*dx,y1+along*dy,ball.r+3,.26);
+      }
+      for (const [x,y,r] of pegs) collide(ball,x,y,ball.r+r,ball.type==='metal' ? .32 : .55);
+      catchMarble(ball);
+      if (ball.y<490 && Math.hypot(ball.vx,ball.vy)<15) {
+        ball.stalled+=dt;
+        if (ball.stalled>.55) {
+          ball.vx=(ball.x>width/2 ? -1 : 1)*(112+Math.random()*32);
+          ball.vy=-117;
+          ball.stalled=0;
+        }
+      } else ball.stalled=0;
+    }
+    for (let i=0;i<marbles.length;i++) {
+      for (let j=i+1;j<marbles.length;j++) {
+        const a=marbles[i],b=marbles[j];
+        if (a.caught || b.caught) continue;
+        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),reach=a.r+b.r;
+        if (!d || d>=reach) continue;
+        const nx=dx/d,ny=dy/d,push=(reach-d)/2;
+        const total=a.mass+b.mass, moveA=2*push*b.mass/total, moveB=2*push*a.mass/total;
+        a.x-=nx*moveA;a.y-=ny*moveA;b.x+=nx*moveB;b.y+=ny*moveB;
+        const speed=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+        if (speed>=0) continue;
+        if (speed< -85) sound('impact',a);
+        const impulse=-speed*1.28/(1/a.mass+1/b.mass);
+        a.vx-=nx*impulse/a.mass;a.vy-=ny*impulse/a.mass;
+        b.vx+=nx*impulse/b.mass;b.vy+=ny*impulse/b.mass;
+      }
+    }
+    marbles=marbles.filter(ball=>ball.y<height+60);
+  }
+
+  function draw() {
+    const background=ctx.createLinearGradient(0,0,0,height);
+    background.addColorStop(0,'#231726');
+    background.addColorStop(.58,'#171b2b');
+    background.addColorStop(1,'#070c16');
+    ctx.fillStyle=background;
+    ctx.fillRect(0,0,width,height);
+    ctx.strokeStyle='#e1af7f14';
+    ctx.lineWidth=1;
+    for(let y=57;y<height;y+=55) {
+      ctx.beginPath();ctx.moveTo(59,y);ctx.lineTo(901,y);ctx.stroke();
+    }
+    for(const x of launch) {
+      ctx.fillStyle='#382c3e';ctx.strokeStyle='#d49762';ctx.lineWidth=2;
+      ctx.beginPath();ctx.ellipse(x,20,27,11,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#efc99e';
+      ctx.beginPath();ctx.moveTo(x-4,18);ctx.lineTo(x+4,18);ctx.lineTo(x,24);ctx.fill();
+    }
+    ctx.lineCap='round';
+    for (const [x1,y1,x2,y2] of rails) {
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+      ctx.strokeStyle='#4f353c';ctx.lineWidth=12;ctx.stroke();
+      ctx.strokeStyle='#ba805d';ctx.lineWidth=6;ctx.stroke();
+      ctx.strokeStyle='#f8c793';ctx.lineWidth=1.2;ctx.stroke();
+    }
+    for (const [x,y,r] of pegs) {
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle='#593e58';ctx.fill();
+      ctx.strokeStyle='#e4ac7b';ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.arc(x-2,y-2,2,0,Math.PI*2);ctx.fillStyle='#ffd2a7';ctx.fill();
+    }
+    for (const wheel of wheels) drawWheel(wheel);
+    for (const ball of marbles) drawMarble(ball);
+    if (selectedPiece && byId('trackEdit').checked) drawSelection();
+  }
+
+  function tick(now) {
+    if (panel.hidden) return;
+    carry+=Math.min(.04,(now-last)/1000);
+    last=now;
+    if (byId('marbleAuto').checked && !byId('trackEdit').checked && now>=nextAuto) {
+      drop(launch[nextColour%launch.length]);
+      nextAuto=now+Number(byId('marbleInterval').value)*1000;
+    }
+    while(carry>=1/180) {
+      if (!byId('trackEdit').checked) update(1/180);
+      carry-=1/180;
+    }
+    draw();
+    frame=requestAnimationFrame(tick);
+  }
+
+  function drop(x) {
+    if (marbles.length>=54) {
+      const old=marbles.shift();
+      if (old.caught) old.caught.wheel[5][old.caught.slot]=null;
+    }
+    const r=Number(byId('marbleSize').value);
+    const type=byId('marbleType').value;
+    const token=tokenPicker.value==='cycle' ? nextColour%artwork.length : Number(tokenPicker.value);
+    marbles.push({x,y:24-Math.random()*15,r,type,token,mass:(r/10)**2*(type==='metal' ? 3.2 : 1),stalled:0,
+      vx:(Math.random()-.5)*64,vy:12,colour:byId('marbleColour').value,caught:null});
+    nextColour++;
+    sound('drop',marbles.at(-1));
+  }
+
+  function setOpen(open) {
+    panel.hidden=!open;
+    button.setAttribute('aria-pressed',String(open));
+    cancelAnimationFrame(frame);
+    if (!open) {
+      if (document.fullscreenElement===panel) document.exitFullscreen().catch(()=>{});
+      return;
+    }
+    fitCanvas();
+    last=performance.now();
+    nextAuto=last;
+
+    carry=0;
+    draw();
+    frame=requestAnimationFrame(tick);
+  }
+
+  button.onclick=() => {
+    if (!panel.hidden) { setOpen(false); return; }
+    if (activeRun) stopPlayback();
+    closePad();
+    document.dispatchEvent(new Event('larcreditor:marbles'));
+    setCurtain(false);
+    setOpen(true);
+  };
+  byId('marbleAuto').onchange=()=>{nextAuto=0;};
+  byId('marbleDrop').onclick=()=>{if(!byId('trackEdit').checked)drop(launch[nextColour%launch.length]);};
+  byId('marbleShower').onclick=()=>{
+    if (byId('trackEdit').checked) return;
+    for(const x of launch) for(let i=0;i<3;i++) drop(x+(i-1)*24);
+  };
+  byId('marbleClear').onclick=()=>{marbles=[];for(const wheel of wheels)wheel[5].fill(null);draw();};
+  function locate(event) {
+    const rect=canvas.getBoundingClientRect();
+    return [(event.clientX-rect.left)/rect.width*width,(event.clientY-rect.top)/rect.height*height];
+  }
+  function midpoint(piece) {
+    const [x,y,a,b]=piece.data;
+    return piece.kind==='rail' ? [(x+a)/2,(y+b)/2] : [x,y];
+  }
+  function nearestPiece(x,y) {
+    let best=null,distance=24;
+    for (const [kind,items] of [['wheel',wheels],['peg',pegs],['rail',rails]]) {
+      for (const data of items) {
+        const [a,b,c,d]=data;
+        let gap=Math.hypot(x-a,y-b);
+        if (kind==='rail') {
+          const dx=c-a,dy=d-b;
+          const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));
+          gap=Math.hypot(x-a-t*dx,y-b-t*dy);
+        } else gap=Math.max(0,gap-c);
+        if (gap<distance) {best={kind,items,data};distance=gap;}
+      }
+    }
+    return best;
+  }
+  function pickPiece(piece) {
+    selectedPiece=piece;
+    for(const id of ['trackSize','trackDuplicate','trackRemove']) byId(id).disabled=!piece;
+    byId('trackSize').value=100;
+  }
+  function movePiece(piece,x,y) {
+    const [cx,cy]=midpoint(piece), data=piece.data;
+    const dx=x-cx,dy=y-cy;
+    data[0]+=dx;data[1]+=dy;
+    if (piece.kind==='rail') {data[2]+=dx;data[3]+=dy;}
+  }
+  function drawSelection() {
+    const {data,kind}=selectedPiece;
+    ctx.save();ctx.strokeStyle='#9deeff';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();
+    if (kind==='rail') {ctx.moveTo(data[0],data[1]);ctx.lineTo(data[2],data[3]);}
+    else ctx.arc(data[0],data[1],data[2]+7,0,Math.PI*2);
+    ctx.stroke();
+    if (kind==='rail') {
+      ctx.setLineDash([]);
+      ctx.fillStyle='#92eaff';
+      for (const i of [0,2]) {ctx.beginPath();ctx.arc(data[i],data[i+1],7,0,Math.PI*2);ctx.fill();}
+    }
+    ctx.restore();
+  }
+  byId('marbleType').onchange=()=>{
+    const type=byId('marbleType').value;
+    byId('marbleColourField').hidden=type!=='glass';
+    byId('marbleTokenField').hidden=type!=='token';
+  };
+  byId('trackEdit').onchange=event=>{
+    byId('trackTools').hidden=!event.target.checked;
+    byId('marbleDrop').disabled=byId('marbleShower').disabled=event.target.checked;
+    if (!event.target.checked) {pickPiece(null);trackDrag=null;}
+  };
+  byId('trackSize').oninput=event=>{
+    if (!selectedPiece) return;
+    const value=Number(event.target.value);
+    const factor=value/(selectedPiece.scale || 100);
+    selectedPiece.scale=value;
+    const {kind,data}=selectedPiece;
+    if (kind==='rail') {
+      const [x,y]=midpoint(selectedPiece);
+      for (const i of [0,2]) {data[i]=x+(data[i]-x)*factor;data[i+1]=y+(data[i+1]-y)*factor;}
+    } else data[2]*=factor;
+  };
+  byId('trackDuplicate').onclick=()=>{
+    if (!selectedPiece) return;
+    const {kind,items,data}=selectedPiece;
+    const clone=kind==='wheel' ? makeWheel(data[0],data[1],data[2]) : data.slice();
+    items.push(clone);
+    pickPiece({kind,items,data:clone});
+    const [x,y]=midpoint(selectedPiece);
+    movePiece(selectedPiece,Math.min(910,x+24),Math.min(530,y+22));
+  };
+  byId('trackRemove').onclick=()=>{
+    if (!selectedPiece) return;
+    const {kind,items,data}=selectedPiece;
+    if (kind==='wheel') for(const ball of data[5]) {if(ball)ball.caught=null;}
+    items.splice(items.indexOf(data),1);
+    pickPiece(null);
+  };
+  byId('trackWheel').onclick=()=>{
+    const data=makeWheel(477,315,45);
+    wheels.push(data);pickPiece({kind:'wheel',items:wheels,data});
+  };
+  byId('trackReset').onclick=resetTrack;
+  canvas.onpointerdown=event=>{
+    if (event.button!==0) return;
+    const [x,y]=locate(event);
+    if (!byId('trackEdit').checked) {drop(Math.max(79,Math.min(881,x)));return;}
+    const previous=selectedPiece;
+    const endpoint=piece=>piece?.kind==='rail' ? [0,2].find(i=>Math.hypot(x-piece.data[i],y-piece.data[i+1])<=14) : undefined;
+    if(endpoint(previous)===undefined) pickPiece(nearestPiece(x,y));
+    if (!selectedPiece) return;
+    const [cx,cy]=midpoint(selectedPiece);
+    trackDrag={id:event.pointerId,dx:x-cx,dy:y-cy,end:endpoint(selectedPiece)};
+    canvas.setPointerCapture(event.pointerId);
+  };
+  canvas.onpointermove=event=>{
+    if(trackDrag?.id!==event.pointerId || !selectedPiece)return;
+    const [x,y]=locate(event);
+    if (trackDrag.end!==undefined) {
+      const i=trackDrag.end,data=selectedPiece.data,other=i===0?2:0;
+      const targetX=Math.max(5,Math.min(width-5,x)),targetY=Math.max(5,Math.min(height-5,y));
+      if(Math.hypot(targetX-data[other],targetY-data[other+1])>=18) {
+        data[i]=targetX;data[i+1]=targetY;
+      }
+    } else movePiece(selectedPiece,Math.max(10,Math.min(950,x-trackDrag.dx)),Math.max(10,Math.min(550,y-trackDrag.dy)));
+    if (selectedPiece.kind==='wheel') positionPassengers(selectedPiece.data);
+  };
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{trackDrag=null;};
+  canvas.onkeydown=event=>{
+    if (event.key!=='Enter' && event.code!=='Space') return;
+    event.preventDefault();
+    if (!byId('trackEdit').checked) drop(launch[nextColour%launch.length]);
+  };
+
+  const slotAngle=(wheel,i)=>wheel[3]+i*Math.PI/3;
+  function positionPassengers(wheel) {
+    const [x,y,r,,,,]=wheel;
+    wheel[5].forEach((ball,i)=>{
+      if (!ball) return;
+      const a=slotAngle(wheel,i);
+      ball.x=x+Math.cos(a)*r;
+      ball.y=y+Math.sin(a)*r;
+    });
+  }
+  function spinWheels(dt) {
+    for (const wheel of wheels) {
+      const [, ,r, , ,cups]=wheel;
+      let torque=0;
+      cups.forEach((ball,i)=>{if(ball)torque+=Math.cos(slotAngle(wheel,i))*ball.mass;});
+      wheel[4]=(wheel[4]+torque*dt*2.8)*Math.exp(-dt*.72);
+      wheel[4]=Math.max(-5,Math.min(5,wheel[4]));
+      wheel[3]+=wheel[4]*dt;
+      positionPassengers(wheel);
+      cups.forEach((ball,i)=>{
+        if (!ball) return;
+        const phase=slotAngle(wheel,i);
+        ball.caught.age+=dt;
+        if ((Math.sin(phase)>.72 && ball.caught.age>.15) || ball.caught.age>4.5) {
+          cups[i]=null;ball.caught=null;ball.y+=ball.r+5;
+          sound('release',ball);
+          ball.vx=-Math.sin(phase)*r*wheel[4];ball.vy=Math.max(36,Math.cos(phase)*r*wheel[4]);
+          ball.noCatch=.45;
+        }
+      });
+    }
+  }
+  function catchMarble(ball) {
+    if (ball.noCatch>0) {ball.noCatch-=1/180;return;}
+    if (ball.vy<25) return;
+    for (const wheel of wheels) {
+      const [x,y,r,,,cups]=wheel;
+      if (ball.y>y || Math.abs(ball.x-x)>r+ball.r+10) continue;
+      for (let i=0;i<cups.length;i++) {
+        const a=slotAngle(wheel,i), px=x+Math.cos(a)*r, py=y+Math.sin(a)*r;
+        if (cups[i] || Math.sin(a)>-.18 || Math.hypot(ball.x-px,ball.y-py)>ball.r+10) continue;
+        cups[i]=ball;ball.caught={wheel,slot:i,age:0};
+        sound('catch',ball);
+        wheel[4]+=Math.cos(a)*Math.min(2.3,ball.vy*ball.mass/240);
+        return;
+      }
+    }
+  }
+  function drawWheel(wheel) {
+    const [x,y,r]=wheel;
+    ctx.save();ctx.translate(x,y);ctx.rotate(wheel[3]);
+    ctx.strokeStyle='#a87561';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r*.72,0,Math.PI*2);ctx.stroke();
+    for(let i=0;i<12;i++) {
+      ctx.save();ctx.rotate(i*Math.PI/6);ctx.fillStyle='#d8a181';ctx.fillRect(r*.68,-2,r*.11,4);ctx.restore();
+    }
+    for(let i=0;i<6;i++) {
+      ctx.save();ctx.rotate(i*Math.PI/3);
+      ctx.strokeStyle='#c68a64';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r,0);ctx.stroke();
+      ctx.fillStyle='#352439';ctx.strokeStyle='#f1b382';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(r,0,10,.2,Math.PI*1.86);ctx.fill();ctx.stroke();ctx.restore();
+    }
+    ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fillStyle='#fee1a7';ctx.fill();ctx.restore();
+  }
+  function drawMarble(ball) {
+    const {x,y,r,type,colour,token}=ball;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    if (type==='token') {
+      ctx.save();ctx.clip();ctx.fillStyle='#6e4c3c';ctx.fillRect(x-r,y-r,r*2,r*2);
+      const image=getTokenImage(token);
+      if(image.complete && image.naturalWidth) {
+        const w=image.naturalWidth,h=image.naturalHeight,side=Math.min(w,h)*.86;
+        ctx.drawImage(image,(w-side)/2,(h-side)/2,side,side,x-r,y-r,r*2,r*2);
+      }
+      ctx.restore();
+      ctx.strokeStyle='#edc88f';ctx.lineWidth=1.2;ctx.stroke();return;
+    }
+    const metal=type==='metal';
+    const shine=ctx.createRadialGradient(x-r*.37,y-r*.43,1,x,y,r);
+    shine.addColorStop(0,'#fff');shine.addColorStop(.29,metal?'#e7ebef':colour);
+    shine.addColorStop(.72,metal?'#78848f':colour);shine.addColorStop(1,metal?'#161b25':'#202137');
+    ctx.fillStyle=shine;ctx.fill();ctx.strokeStyle='#fff4';ctx.lineWidth=1;ctx.stroke();
+  }
+  resetTrack();
+
+  for (const name of ['larcreditor:play','larcreditor:property']) {
+    document.addEventListener(name,()=>{if(!panel.hidden)setOpen(false);});
+  }
+})();
 </script>
 </body>
 </html>
