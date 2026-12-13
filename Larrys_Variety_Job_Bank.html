@@ -226,7 +226,9 @@ const jobs=[
  ['curator','Exhibition curator',null,'Choose a room and arrange artwork in Scenery Studio.',null,'scenery'],
  ['writing','Writing desk contributor','Writing paper','Complete ten story forms and collect them as a book.',65,'writing'],
  ['book','Book publisher',null,'Planned: publish from Starfield Typewriter into your personal Larry’s Variety shelf.',null,'proposal'],
- ['records','Recording artist',null,'Planned: cut five albums in Lar Recording Studio. Spoken word, poetry slam and a cappella sessions.',null,'proposal'],
+ ['haiku','Haiku poet',null,'Compose haiku aboard the S.S. Enterprose.',null,'haiku'],
+ ['records','Recording artist',null,'Design album sleeves and vinyl records, add songs and play your finished records.',null,'album'],
+ ['proverbs','Proverb keeper',null,'Explore Christco Street of Proverbs.',null,'proverbs'],
  ['announcer','Advertising Enson','Studio tape','Capture a future product. File a jingle, slogan or commercial.',40,'advertising'],
  ['toys','Toy and collectable designer',null,'Planned: invent toys and collectables as illustrated sprites and shop cards.',null,'proposal'],
  ['camp','Camp simulation designer',null,'Read the brochure and preview the Lar System prototypes.',null,'brochure']
@@ -333,6 +335,8 @@ function render(){
  $('ledger').replaceChildren(...state.ledger.map(({at,label,amount})=>make('li',new Date(at).toLocaleString()+' · '+label+' · '+(amount>0?'+':'')+amount+' LB')));
 }
 function start(job,kitId){
+ if(job.mode==='proverbs'){location.href='ChristcoStreetOfProverbs.html';return;}
+ if(job.mode==='haiku'||job.mode==='album'){location.href=job.mode==='haiku'?'Haiku.html':'LarryAlbumMaker.html';return;}
  if(job.mode==='brochure'){tab('camp');return;}
  if(job.mode==='external'||job.mode==='scenery'){
   location.href=job.mode==='scenery'?'Larrys_Variety_Scenery_Studio.html':studio+(job.id==='maze'||job.id==='marble'?'#marbles':'');
