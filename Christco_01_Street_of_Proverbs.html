@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHRISTCO · Street of Proverbs</title>
+<style>
+:root{color-scheme:dark;--bg:#0d101c;--panel:#171c30;--line:#343d5c;--ink:#f4f3ff;--muted:#b3bad5;--mint:#a4f9df;--violet:#c8b9ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% 0,#29244c,var(--bg) 65%);color:var(--ink);font:15px/1.5 system-ui,sans-serif;min-height:100vh}button,a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}button:disabled{cursor:default;opacity:.6}header{border-bottom:1px solid var(--line);background:#111525da}nav,main{max-width:1140px;margin:auto;padding:0 24px}nav{display:flex;gap:22px;min-height:64px;align-items:center;flex-wrap:wrap}.brand{font:700 1.45rem Georgia,serif;letter-spacing:.12em;margin-right:14px}.tab{border:0;background:none;padding:10px 0;color:var(--muted)}.tab[aria-pressed=true]{color:var(--mint);text-decoration:underline;text-underline-offset:8px}.balance{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mint);white-space:nowrap}main{padding-top:32px;padding-bottom:36px}.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(105deg,#1a2340,#393062 75%,#444071);min-height:275px;display:grid;align-items:center;padding:30px clamp(20px,5vw,55px)}.hero>div:first-child{position:relative;z-index:1}.kicker{font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;color:var(--mint)}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.1}h1{font-size:clamp(2.6rem,7vw,5.4rem);margin:7px 0 12px}h2{font-size:2rem;margin:0 0 14px}h3{font-size:1.3rem;margin:0 0 8px}.hero p{margin:0;color:#e9e5ff}.skyline{position:absolute;inset:auto 0 0 auto;width:54%;height:90%;opacity:.76;display:flex;align-items:flex-end;justify-content:space-evenly;gap:8px;padding:0 10px}.skyline i{width:15%;height:var(--h);background:repeating-linear-gradient(transparent 0 15px,#b1dcf34d 15px 17px,transparent 17px 24px),linear-gradient(120deg,#272443,#161a32);border:1px solid #aaa4ee55;box-shadow:0 0 25px #c0a8ff33;transform:skewY(-6deg)}.street{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px}.panel{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.speaker,.muted{color:var(--muted)}blockquote{font:clamp(1.35rem,3.5vw,2.15rem)/1.24 Georgia,serif;margin:10px 0 16px;color:var(--mint)}.panel p{margin:0 0 14px}.button{border-radius:8px;border:1px solid #697697;background:#232b45;padding:8px 12px}.button:hover{background:#384160}.primary{background:var(--mint);color:#142836;border-color:transparent;font-weight:700}.primary:hover{background:#c8ffee}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.output{min-height:1.5em;color:var(--mint);margin-top:12px}.view{margin-top:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}.grid article{padding:15px;border:1px solid var(--line);border-radius:10px}.grid p{color:var(--muted)}footer{margin:20px 0 0;color:var(--muted)}[hidden]{display:none!important}select{font:inherit;background:#212940;color:var(--ink);border:1px solid #697697;padding:7px;border-radius:8px}@media(max-width:660px){nav{gap:12px}.brand{flex-basis:100%;margin-top:9px}.street{grid-template-columns:1fr}.skyline{opacity:.35}.hero{min-height:225px}main{padding-top:18px}}
+</style>
+<header><nav aria-label="Christco departments"><span class="brand">CHRISTCO</span><button class="tab" data-view="street" aria-pressed="true">Street</button><button class="tab" data-view="shop" aria-pressed="false">Shop</button><button class="tab" data-view="desk" aria-pressed="false">Help Desk</button><button class="tab" data-view="radio" aria-pressed="false">Lar Radio</button><button class="tab" data-view="book" aria-pressed="false">Notebook</button><span class="balance" id="balance"></span></nav></header>
+<main>
+<section class="hero" aria-labelledby="title"><div><div class="kicker">A Larry’s Variety department</div><h1 id="title">Street of Proverbs</h1><p>Free help, forever. Larry is looking into what went wrong with the pricing.</p></div><div class="skyline" aria-hidden="true"><i style="--h:42%"></i><i style="--h:74%"></i><i style="--h:54%"></i><i style="--h:89%"></i><i style="--h:65%"></i><i style="--h:42%"></i></div></section>
+<section class="street view" data-panel="street">
+  <article class="panel"><div class="row"><label for="route">Walk</label><select id="route"><option>All streets</option><option>Market</option><option>Back lanes</option><option>Homeward</option></select></div><p id="speaker" class="speaker" style="margin:15px 0 0"></p><blockquote id="proverb"></blockquote><p id="larry"></p><div class="row"><button class="button primary" id="next">Next street shout</button><button class="button" id="hear">Read aloud</button><button class="button" id="keep">Keep in notebook</button></div><div class="output" id="streetStatus" role="status"></div></article>
+  <aside class="panel"><h2 id="sceneTitle"></h2><p id="sceneText"></p><div class="row" id="choices"></div><div class="output" id="sceneStatus" role="status"></div></aside>
+</section>
+<section class="panel view" data-panel="shop" hidden><h2>Larry’s Christco Shop</h2><p>Everything here is imaginary. Larry says that’s why the overhead is so low.</p><div class="grid" id="wares"></div><div class="output" id="shopStatus" role="status"></div></section>
+<section class="panel view" data-panel="desk" hidden><h2>The Help Desk</h2><p>“I’d like a little help.”</p><div class="row"><button class="button primary" id="help">Ask for help · 0 LB</button></div><div class="output" id="helpStatus" role="status"></div></section>
+<section class="panel view" data-panel="radio" hidden><h2>Lar Radio</h2><p>Larry reads the street notices. The station exists because he bought a microphone before anyone could stop him.</p><div class="row"><button class="button primary" id="broadcast">Play a bulletin</button><button class="button" id="stop">Stop voice</button></div><blockquote id="bulletin"></blockquote><div class="output" id="radioStatus" role="status"></div></section>
+<section class="panel view" data-panel="book" hidden><h2>Your notebook</h2><div id="notes"></div></section>
+<footer><a href="https://larrysvariety.ca/">Larry’s Variety</a></footer>
+</main>
+<script>
+'use strict';
+const shouts=[
+ ['Market','A cobbler','Measure twice, cut once.','Larry has measured twice. Neither measurement is flattering, so he is selling a third opinion.'],
+ ['Market','The fishmonger','A fish rots from the head down.','Larry promotes the tail to management.'],
+ ['Market','The grocer','An empty sack cannot stand upright.','Larry lists it under posture aids. The reviews are understandably flat.'],
+ ['Market','A locksmith','A golden key opens many doors.','Larry offers a golden key for every door except Returns. That door is just painted on.'],
+ ['Market','The baker','Fine words butter no parsnips.','Larry has nevertheless priced the words by the pound.'],
+ ['Market','A seamstress','A stitch in time saves nine.','Larry wants to know where the nine went and whether he can invoice them.'],
+ ['Market','A street vendor','You can’t make a silk purse out of a sow’s ear.','Larry has put both on the same shelf under Aspirational Accessories.'],
+ ['Market','A woman carrying a fern','Cheap things can be dear in the end.','Larry would like to congratulate the cheap things on their promotion.'],
+ ['Back lanes','A gardener','Slowly, slowly, the bird builds its nest.','Larry offers the bird same-day delivery. The bird asks where he plans to deliver the nest.'],
+ ['Back lanes','A window cleaner','Still waters run deep.','Larry would like to know why the waters can run and his employee can’t sit down.'],
+ ['Back lanes','The clock repairer','A watched pot never boils.','Larry puts the pot under Secretarial Supervision. It resigns.'],
+ ['Back lanes','A painter on a ladder','The nail that sticks out gets hammered down.','Larry orders every nail a little swivel chair and calls the resulting wall a board meeting.'],
+ ['Back lanes','A bicycle mechanic','When elephants fight, the grass suffers.','Larry puts out a sign: GRASS APPOINTMENTS CANCELLED UNTIL FURTHER NOTICE.'],
+ ['Back lanes','A woman with a flashlight','The darkest place is under the lamp.','Larry moves his Accounts Department there. It has never looked better.'],
+ ['Back lanes','The crossing guard','Two wrongs don’t make a right.','Larry tries three, then asks whether he can claim it as research.'],
+ ['Back lanes','A man taking down a sign','Even a stopped clock is right twice a day.','Larry has hired it for two shifts.'],
+ ['Homeward','Someone holding a door','Many hands make light work.','Larry counts the hands and discovers he has been holding the clipboard.'],
+ ['Homeward','Your neighbour','Little by little, the thread becomes a rope.','Larry has brought a single thread to the tug-of-war. He asks for a few fiscal quarters.'],
+ ['Homeward','A woman at a bus stop','Shared sorrow is half a sorrow.','Larry tried dividing it on the till. A stranger sat down beside him and the calculation worked.'],
+ ['Homeward','The night cleaner','A kind word warms three winters.','Larry has bought coal for the fourth. He leaves it on the doorstep without a receipt.'],
+ ['Homeward','A child in rain boots','Smooth seas do not make skilful sailors.','Larry buys a paddling pool and starts offering advanced maritime qualifications.'],
+ ['Homeward','A woman carrying soup','Better an egg today than a hen tomorrow.','Larry asks if he can have the hen on layaway. She gives him the egg.'],
+ ['Homeward','The bridge keeper','The best time to mend the roof is when the sun is shining.','Larry applies sunscreen to the roof and declares the issue mitigated.'],
+ ['Homeward','The last person at the bus stop','A good neighbour is better than a distant relative.','Larry starts to draw a delivery radius. The neighbour just gives him a lift.']
+];
+const scenes=[
+ ['The widow’s umbrella','The wind has turned a stranger’s umbrella inside out. Larry is opening a claims department.',[['Help with the umbrella','You turn it right side out. Larry thanks you for reducing the department’s head count.'],['Hold yours over both of you','You share your umbrella as far as the corner. Larry rushes after you to ask whether the corner validated parking.']]],
+ ['The dropped oranges','A bag breaks in front of the shop. Larry reaches for a sign that says ORANGES: NOW ON THE FLOOR.',[['Gather the oranges','Together you catch all but one. Larry is still waiting to see whether it comes back as a regular.'],['Give the shopper your spare bag','The oranges fit. Larry tries to find the price on your bag and eventually helps carry it.']]],
+ ['A disputed queue','Two people each insist the other was first. Larry has appointed himself Commissioner of Firstness.',[['Let them both go ahead','They go in together. Larry asks who gets the ceremonial scissors.'],['Ask what they’re waiting for','It turns out each thought the other was waiting for a bus. Larry was the only person in line for his shop.']]],
+ ['Lost gloves','One glove is on the pavement. A second is halfway down the street. Larry proposes two separate lost-property departments.',[['Reunite the gloves','Someone returns for the pair. Larry quietly closes one department.'],['Put them on the shop rail','A cyclist spots them and waves. Larry has already designed a performance review for the rail.']]]
+];
+const wares=[['Emergency Patience',4,'An empty envelope. Please allow six to eight weeks for what is inside.'],['The Second Mile',5,'Larry has measured it in the car and says it’s considerably shorter that way.'],['Humble Pie Receipt',3,'The pie is imaginary. The embarrassment is itemized.'],['The Fine Print Magnifier',6,'For discovering that the free help really is free. Larry has tried it twice.']];
+const help=['You can take another run at it. Nobody is keeping score at this desk.','There’s a chair here. Sit for a minute. We can sort the rest out after.','If the whole thing is stuck, try one small part. Larry can hold the other end.','You’re welcome to ask again. The receipt still says zero.'];
+const bulletins=['A stitch in time saves nine. Those nine are asked to report to the fitting room.','Christco is pleased to announce that our free help remains free, despite an unusually determined quarterly review.','The queue for the patience department is moving slowly. Management is calling this a successful live demonstration.','Today’s Weather Desk advises that a cloud has a silver lining. Larry would like first refusal on the silver.'];
+const $=id=>document.getElementById(id);
+let state={balance:0,notes:[],owned:[]};
+try{const saved=JSON.parse(localStorage.getItem('christco-01'));if(saved&&Array.isArray(saved.notes)&&Array.isArray(saved.owned)&&Number.isFinite(saved.balance))state=saved}catch{}
+let current=-1,deck=[],scene=-1,helpIndex=0,bulletinIndex=0;
+function save(){try{localStorage.setItem('christco-01',JSON.stringify(state))}catch{}$('balance').textContent=state.balance+' Lar-Bucks'}
+function talk(text,status){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$(status).textContent='Voice playback is unavailable in this browser.';return}speechSynthesis.cancel();const voice=new SpeechSynthesisUtterance(text);voice.lang='en-GB';voice.rate=.95;voice.onerror=()=>{$(status).textContent='Voice playback stopped.'};speechSynthesis.speak(voice)}
+function next(){
+  const route=$('route').value;
+  if(!deck.length){deck=shouts.map((_,i)=>i).filter(i=>route==='All streets'||shouts[i][0]===route);
+    for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+    if(deck.at(-1)===current&&deck.length>1)[deck[0],deck[deck.length-1]]=[deck.at(-1),deck[0]];
+  }
+  current=deck.pop();const [area,who,line,joke]=shouts[current];
+  $('speaker').textContent=area+' · '+who;$('proverb').textContent=line;$('larry').textContent=joke;$('keep').disabled=state.notes.includes(current);$('streetStatus').textContent='';
+}
+function newScene(){
+  scene=(scene+1)%scenes.length;const [title,body,options]=scenes[scene];
+  $('sceneTitle').textContent=title;$('sceneText').textContent=body;$('sceneStatus').textContent='';$('choices').replaceChildren();
+  for(const [label,result] of options){const button=document.createElement('button');button.className='button';button.textContent=label;button.onclick=()=>{
+    state.balance+=3;save();$('sceneStatus').textContent=result+' +3 Lar-Bucks.';
+    const onward=document.createElement('button');onward.className='button';onward.textContent='Walk on';onward.onclick=newScene;$('choices').replaceChildren(onward);onward.focus();
+  };$('choices').append(button)}
+}
+function shop(){
+ $('wares').replaceChildren();
+ wares.forEach(([title,cost,description],i)=>{
+  const card=document.createElement('article'),heading=document.createElement('h3'),copy=document.createElement('p'),buy=document.createElement('button');
+  heading.textContent=title;copy.textContent=description;buy.className='button';const owned=state.owned.includes(i);buy.textContent=owned?'In your collection':'Buy · '+cost+' LB';buy.disabled=owned;
+  buy.onclick=()=>{if(state.balance<cost){$('shopStatus').textContent='You’re '+(cost-state.balance)+' Lar-Bucks short. Try helping someone on the street.';return}state.balance-=cost;state.owned.push(i);save();shop();$('shopStatus').textContent=title+' added to your collection.'};
+  card.append(heading,copy,buy);$('wares').append(card);
+ });
+}
+function notes(){
+ $('notes').replaceChildren();
+ if(!state.notes.length){$('notes').textContent='Use “Keep in notebook” on the street to save a proverb.';return}
+ const list=document.createElement('ul');for(const i of state.notes){if(!shouts[i])continue;const entry=document.createElement('li');entry.textContent=shouts[i][2];list.append(entry)}$('notes').append(list);
+}
+for(const tab of document.querySelectorAll('[data-view]'))tab.onclick=()=>{
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));
+ document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==tab.dataset.view);
+ if(tab.dataset.view==='shop')shop();
+ if(tab.dataset.view==='book')notes();
+};
+$('route').onchange=()=>{deck=[];next()};
+$('next').onclick=next;
+$('keep').onclick=()=>{if(!state.notes.includes(current))state.notes.push(current);save();$('keep').disabled=true;$('streetStatus').textContent='Saved to your notebook.'};
+$('hear').onclick=()=>talk(shouts[current][2],'streetStatus');
+$('help').onclick=()=>{$('helpStatus').textContent=help[helpIndex++%help.length]};
+$('broadcast').onclick=()=>{const line=bulletins[bulletinIndex++%bulletins.length];$('bulletin').textContent=line;$('radioStatus').textContent='';talk(line,'radioStatus')};
+$('stop').onclick=()=>window.speechSynthesis?.cancel();
+save();next();newScene();
+</script>
+</html>
