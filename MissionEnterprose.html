@@ -1560,7 +1560,7 @@
   border-color:var(--menu-outline,#6d7986)!important;
 }
 </style>
-</head>
+<style>.draw-footer{gap:3px!important}.draw-footer .draw-glow-label{gap:3px!important}.draw-footer .draw-glow-label button{padding-inline:3px!important}</style></head>
 <body>
 
 <canvas id="space"></canvas>
@@ -1711,7 +1711,7 @@
   <div class="window-body">
     <label id="imageStartSizeRow">Start size <input id="imageStartSize" type="range" min="1" max="100" step="1" value="10"></label>
     <label id="imageEndSizeRow">End size <input id="imageEndSize" type="range" min="1" max="100" step="1" value="74"></label>
-    <label id="imageDurationRow">Duration <input id="imageLaunchDuration" type="range" min="1" max="24" step="1" value="3"></label>
+    <label id="imageDurationRow">Duration <input id="imageLaunchDuration" type="range" min="1" max="24" step="1" value="5"></label>
     <label>Effect <select id="imageLaunchEffect"><option value="centre">Centre</option><option value="rise">Rise</option><option value="spin">Spin</option><option value="reverse">Reverse spin</option><option value="eight">Figure eight</option><option value="shake">Shake</option><option value="still">Still</option></select></label>
     <label id="imageSpeedRow">Speed <input id="imageLaunchSpeed" type="range" min="0.25" max="3" step="0.25" value="1.75"></label>
     <label>Slideshow <input class="round-check" id="imageLaunchSlides" type="checkbox"></label>
@@ -1944,6 +1944,7 @@
     }
 
     const radius = Math.max(.28, (1 - s.z / DEPTH) * 2.2 + s.r * .20);
+    (window.larStars03 ||= []).push([sx,sy,radius]);
 
     // A very short, depth-based trail. This keeps the stars round,
     // while giving the impression of forward travel.
@@ -1969,6 +1970,7 @@
   let last = performance.now();
 
   function animate(now) {
+    window.larStars03=[];
     const dt = Math.min(32, now - last);
     last = now;
 
@@ -2037,6 +2039,7 @@
     return { x: r.left + r.width / 2, y: r.top + 17 };
   }
 
+  window.larLaunch03=t=>addText(t,false);
   function addText(text,record=true) {
     if (screenType || !text.trim()) return;
 
@@ -2216,6 +2219,7 @@
     const q=pointerPos(e);
     liveStrokeTip=q;
     extendLiveInk(liveInk,q);
+    if(window.larShort04!==false){liveStrokeTip=liveInk.point;if(liveInk.point!==q)return;}
     const last=points[points.length-1];
     if(!last){
       points.push(q);
@@ -3698,6 +3702,11 @@
     const {context,settings}=ink;
     const from=ink.point,dx=point.x-from.x,dy=point.y-from.y;
     const distance=Math.hypot(dx,dy);
+    if(window.larShort04!==false && !first){
+      const remaining=Math.max(0,innerWidth*1.5-ink.distance);
+      if(remaining<=0)return;
+      if(distance>remaining){point={x:from.x+dx*remaining/distance,y:from.y+dy*remaining/distance};return extendLiveInk(ink,point);}
+    }
     if(!first && !distance)return;
     if(settings.mode==="stage35"){
       if(first || Math.hypot(point.x-ink.path.at(-1).x,point.y-ink.path.at(-1).y)<=1.5)return;
@@ -3722,7 +3731,7 @@
       return;
     }
     const elapsed=performance.now()-ink.started;
-    const width=settings.size;
+    const width=settings.size*(window.larShort04!==false?Math.max(.02,Math.min(1,(innerWidth*1.5-ink.distance)/Math.max(1,innerWidth*.5))):1);
     const angle=(settings.angle==="random"?ink.angle:(settings.angle||0))*Math.PI/180;
     const count=settings.repeat||1;
     const banded=["spectrum","stripe","stripePath","randomStripe"].includes(settings.mode);
@@ -3815,6 +3824,7 @@
     return stamp;
   }
 
+  for(let i=0;i<24;i++)haloStamp(`hsl(${i*15}, 100%, 50%)`);
   function stampSoftInk(context,diameter,x1,y1,x2,y2,colour){
     const count=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/Math.max(3,diameter*.23)));
     const stamp=haloStamp(colour);
@@ -4452,6 +4462,7 @@
           const glowGroup=document.createElement("span");
           glowGroup.className="draw-glow-label";
           glowGroup.append(glow,rainbow);
+          if(!launched){const short=makeEffectButton("SH",window.larShort04!==false,()=>{window.larShort04=window.larShort04===false;short.setAttribute("aria-pressed",String(window.larShort04));});short.title="Short: limit stroke to 1.5 screen widths, taper over final half width";glowGroup.append(short);}
           const visibility=radio("Visible",getVisible,setVisible);
           if(launched){
             const fuseRow=document.createElement("div");
@@ -5430,6 +5441,7 @@
   byId("settingsWindow").querySelector(".close").addEventListener("click",closeMenuColours);
 
   const songTitles=[
+    "DRUMBO",
     "AFRIGHANISTAN",
     "ALL ABOUT MY HEART",
     "ANAKINS ALARMBEL",
@@ -5437,21 +5449,16 @@
     "CHAKRA PEOPLE",
     "CHILL OUT DUDE",
     "COOLER MINDED ME",
-    "DRUMBO",
     "EASEUS FISHE",
     "FUNNY SPIRITS",
     "GET UP",
-    "KING LORT III",
     "LAST DAY OF SCHOOL",
     "LET THE BEAT",
     "LEX LUTHOR",
     "LMAC DJ NERDWOLFE",
     "LMAC OBEY THE ROOL",
-    "LMAC THE YEAR OF THE FROG",
     "LMAC WESTMINSTER ABBY",
-    "LMAC WHEN FORGIVENESS COMES TO ME",
     "LMAC WHO WILL FREE THE LION",
-    "OMS BURN 1",
     "PUSHING TO THE TOP",
     "SHUT UP & RELAX ALREADY",
     "THE BOAT RIDE",
@@ -5460,12 +5467,13 @@
     "THE PIZZA TONITE DELIVERY DUDE IN TRAFFIC",
     "WALLETFULLAMONEY",
     "ZUZANNE'S DANCE",
-    "ZUZANNE'S X FILES"
+    "ZUZANNE'S X FILES",
+    "OMS BURN 1"
 ];
   const radio=new Audio();
   radio.volume=.55;
   const radioTracks=songTitles.map(title=>({
-    name:title==='DRUMBO'?'Drumbo.mp3':title+'.mp3',
+    name:title==='DRUMBO'?'Drumbo.mp3':title.replace(/^LMAC /,'')+'.mp3',
     url:new URL('Audio/'+encodeURIComponent(title)+'.mp3',sharedMediaBase).href,
     fallback:title==='DRUMBO'?new URL('Audio/Drumbo.mp3',sharedMediaBase).href:null
   }));
@@ -5761,6 +5769,15 @@
     event.target.value='';
   };
   renderRadioList();
+  radioPanel.style.display="none";
+  byId("btn-radio").classList.add("radioBeacon02");
+  byId("btn-radio").addEventListener("click",()=>byId("btn-radio").classList.remove("radioBeacon02"));
+  byId("mainMenuHead").classList.add("radioBeacon02");
+  byId("mainMenuHead").addEventListener("click",()=>byId("mainMenuHead").classList.remove("radioBeacon02"));
+  startRadioOnOpen();
+  function retryRadio02(){if(radio.paused && radioIndex===0)playRadio();}
+  document.addEventListener("pointerdown",retryRadio02,{once:true,capture:true});
+  document.addEventListener("keydown",retryRadio02,{once:true,capture:true});
 
 
   function holdAdvance(control,step,afterClick){
@@ -6473,6 +6490,7 @@
     if(event.pointerId!==planetPointer)return;
     const point=pointerPos(event),last=planetLivePoints.at(-1);
     extendLiveInk(planetLiveInk,point);
+    if(window.larShort04!==false && planetLiveInk.point!==point)return;
     if(last && Math.hypot(point.x-last.x,point.y-last.y)>=2){
       planetLivePoints.push(point);
       if(planetLivePoints.length>MAX_LIVE_DRAW_POINTS)planetLivePoints.shift();
@@ -6653,5 +6671,4 @@ window.addEventListener('resize',()=>{if($('v49LaunchBar'))$('v49LaunchBar').sty
 </script>
 
 
-</body>
-</html>
+<style>.radioBeacon02{color:#fff!important;text-shadow:0 0 5px #fff,0 0 12px #8cf!important}#larDemo03{position:fixed;bottom:45px;left:10%;width:80%;text-align:center;color:#ddd;z-index:9999;pointer-events:none;transition:opacity .7s}#larSkip03,#larChest03{position:fixed;right:8px;bottom:30px;z-index:100001;background:#111;color:#ddd;border:0;padding:6px;cursor:pointer}#larChest03{bottom:80px;font-size:18px}</style><script>(()=>{const entry=document.getElementById('textEntry');const hint=document.createElement('div');hint.id='larDemo03';hint.textContent='Type anything on your keyboard.';const skip=document.createElement('button');skip.id='larSkip03';skip.textContent='Skip demo';document.body.append(hint,skip);let lines=['Type your own lines and press Enter to launch them towards the planet.','Try drawing directly on the starfield with your mouse.','Can you navigate between the stars without touching one?'];let i=0,n=0,active=true,keys=0;function finish(){active=false;entry.value='';hint.style.opacity=0;skip.hidden=true;entry.focus({preventScroll:true})}skip.onclick=finish;function launch(t){window.larLaunch03(t);entry.value=''}document.addEventListener('keydown',e=>{if(!active||e.ctrlKey||e.altKey||e.metaKey||e.key.length!==1&&e.key!=='Enter'||e.target.closest('.window'))return;e.preventDefault();e.stopImmediatePropagation();if(++keys===5)hint.style.opacity=0;const t=lines[i];entry.value=t.slice(0,++n);if(n>=t.length){launch(t);n=0;if(++i>=lines.length)finish()}},true);entry.focus({preventScroll:true});let drawing=false,length=0,hit=false,last;const canvas=document.getElementById('space');canvas.addEventListener('pointerdown',e=>{drawing=true;length=0;hit=false;last=[e.clientX,e.clientY]});canvas.addEventListener('pointermove',e=>{if(!drawing)return;const x=e.clientX,y=e.clientY;const dx=x-last[0],dy=y-last[1];length+=Math.hypot(dx,dy);for(const [sx,sy,r] of window.larStars03||[]){const t=Math.max(0,Math.min(1,((sx-last[0])*dx+(sy-last[1])*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(sx-last[0]-t*dx,sy-last[1]-t*dy)<r+1)hit=true}last=[x,y]});let awarded=false;window.addEventListener('pointerup',()=>{if(drawing&&!hit&&length>180&&!awarded){awarded=true;const chest=document.createElement('button');chest.id='larChest03';chest.textContent='⚓ Incoming transmission — Blarney’s treasure chest';document.body.append(chest);chest.onclick=()=>{chest.remove();lines=['Blarney: What manner of navigator sails between the stars without disturbing one?','Enson: I prefer the spaces between things. There is more room for invention there.','Blarney: Then ye have earned a treasure: the secret word PALIMPSEST.'];i=n=keys=0;active=true;hint.textContent='Incoming transmission — type to reveal';hint.style.opacity=1;skip.hidden=false;entry.focus()}}drawing=false});})();</script></body></html>
